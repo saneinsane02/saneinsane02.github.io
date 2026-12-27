@@ -339,6 +339,148 @@
       text-decoration-color: var(--ios-blue);
     }
 
+    /* Guestbook (G:\ 방명록) */
+    .gb-wrap {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .gb-notice {
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 16px 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .gb-form {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gb-form-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .gb-input,
+    .gb-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background-color: var(--win-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 9px 11px;
+      outline: none;
+    }
+
+    .gb-input:focus,
+    .gb-textarea:focus {
+      border-color: var(--ios-blue);
+    }
+
+    .gb-input:disabled,
+    .gb-textarea:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .gb-input {
+      max-width: 220px;
+    }
+
+    .gb-textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    .gb-form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gb-char {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+    }
+
+    .gb-submit {
+      padding: 7px 16px;
+      border-radius: 8px;
+      background-color: var(--text-primary);
+      color: var(--win-bg);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .gb-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .gb-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--win-bg);
+    }
+
+    .gb-entry {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gb-entry:last-child {
+      border-bottom: none;
+    }
+
+    .gb-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gb-nick {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .gb-time {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .gb-msg {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .info-sub-note {
       display: block;
       margin-top: 5px;
@@ -940,6 +1082,10 @@
           <span class="sidebar-item-name">F:\ 정보</span>
           <span class="sidebar-count">1</span>
         </button>
+        <button type="button" class="sidebar-item" data-drive="guestbook">
+          <span class="sidebar-item-name">G:\ 방명록</span>
+          <span class="sidebar-count" id="sideGbCount">0</span>
+        </button>
       </div>
 
       <div class="sidebar-group">
@@ -1068,6 +1214,29 @@
             </div>
           </div>
         </section>
+
+        <!-- G:\ 방명록 -->
+        <section class="panel" id="panel-guestbook">
+          <div class="gb-wrap">
+            <div class="gb-notice" id="gbNotice" style="display: none;">
+              구글 시트 연결 URL을 입력하면 방명록이 열립니다.
+            </div>
+
+            <form class="gb-form" id="gbForm">
+              <div class="gb-form-row">
+                <input type="text" class="gb-input" id="gbNick" maxlength="20" placeholder="닉네임" autocomplete="off" />
+              </div>
+              <textarea class="gb-textarea" id="gbMsg" maxlength="300" placeholder="방명록을 남겨주세요."></textarea>
+              <div class="gb-form-foot">
+                <span class="gb-char" id="gbChar">0 / 300</span>
+                <button type="submit" class="gb-submit" id="gbSubmit">남기기</button>
+              </div>
+            </form>
+
+            <div class="gb-list" id="gbList" style="display: none;"></div>
+            <div class="empty-state" id="gbEmpty">아직 남겨진 방명록이 없습니다.</div>
+          </div>
+        </section>
       </main>
 
       <!-- Desktop Bottom Finder Statusbar -->
@@ -1104,6 +1273,12 @@
         </svg>
         <span>F:\ 정보</span>
       </button>
+      <button type="button" class="ios-tab" data-mobile-drive="guestbook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>G:\ 방명록</span>
+      </button>
     </nav>
   </div>
 
@@ -1136,7 +1311,8 @@
       BRANCH: "main",
       PHOTOS_DIR: "Photos",
       NOTES_DIR: "notes",
-      INSTAGRAM_HANDLE: "@poongbebak_san"
+      INSTAGRAM_HANDLE: "@poongbebak_san",
+      GUESTBOOK_API_URL: "https://script.google.com/macros/s/AKfycbwVKA70jbZZisqCZnxtILzjCH9RDPVddEGiBHVYmK1_LiNFaNyAT8My4xyCRhOgcN8z/exec"
     };
 
     var STATIC_PHOTOS = [
@@ -1321,6 +1497,294 @@
     "path": "Photos/01_와카야마/DSC_1615.jpg"
   },
   {
+    "name": "DSC_0482.jpg",
+    "folder": "02_오사카",
+    "size": 9821082,
+    "path": "Photos/02_오사카/DSC_0482.jpg"
+  },
+  {
+    "name": "DSC_0736.jpg",
+    "folder": "02_오사카",
+    "size": 2625173,
+    "path": "Photos/02_오사카/DSC_0736.jpg"
+  },
+  {
+    "name": "DSC_0747.jpg",
+    "folder": "02_오사카",
+    "size": 9868329,
+    "path": "Photos/02_오사카/DSC_0747.jpg"
+  },
+  {
+    "name": "DSC_0767.jpg",
+    "folder": "02_오사카",
+    "size": 905998,
+    "path": "Photos/02_오사카/DSC_0767.jpg"
+  },
+  {
+    "name": "DSC_0769.jpg",
+    "folder": "02_오사카",
+    "size": 2641220,
+    "path": "Photos/02_오사카/DSC_0769.jpg"
+  },
+  {
+    "name": "DSC_0774.jpg",
+    "folder": "02_오사카",
+    "size": 10906497,
+    "path": "Photos/02_오사카/DSC_0774.jpg"
+  },
+  {
+    "name": "DSC_0803.jpg",
+    "folder": "02_오사카",
+    "size": 22649274,
+    "path": "Photos/02_오사카/DSC_0803.jpg"
+  },
+  {
+    "name": "DSC_0837.jpg",
+    "folder": "02_오사카",
+    "size": 19817157,
+    "path": "Photos/02_오사카/DSC_0837.jpg"
+  },
+  {
+    "name": "DSC_0844.jpg",
+    "folder": "02_오사카",
+    "size": 9694513,
+    "path": "Photos/02_오사카/DSC_0844.jpg"
+  },
+  {
+    "name": "DSC_0851.jpg",
+    "folder": "02_오사카",
+    "size": 10705064,
+    "path": "Photos/02_오사카/DSC_0851.jpg"
+  },
+  {
+    "name": "DSC_0858.jpg",
+    "folder": "02_오사카",
+    "size": 14176049,
+    "path": "Photos/02_오사카/DSC_0858.jpg"
+  },
+  {
+    "name": "DSC_0861.jpg",
+    "folder": "02_오사카",
+    "size": 13139040,
+    "path": "Photos/02_오사카/DSC_0861.jpg"
+  },
+  {
+    "name": "DSC_0870.jpg",
+    "folder": "02_오사카",
+    "size": 8009447,
+    "path": "Photos/02_오사카/DSC_0870.jpg"
+  },
+  {
+    "name": "DSC_0880.jpg",
+    "folder": "02_오사카",
+    "size": 9791755,
+    "path": "Photos/02_오사카/DSC_0880.jpg"
+  },
+  {
+    "name": "DSC_0893.jpg",
+    "folder": "02_오사카",
+    "size": 9642111,
+    "path": "Photos/02_오사카/DSC_0893.jpg"
+  },
+  {
+    "name": "DSC_0897.jpg",
+    "folder": "02_오사카",
+    "size": 12286916,
+    "path": "Photos/02_오사카/DSC_0897.jpg"
+  },
+  {
+    "name": "DSC_1004.jpg",
+    "folder": "02_오사카",
+    "size": 10868426,
+    "path": "Photos/02_오사카/DSC_1004.jpg"
+  },
+  {
+    "name": "DSC_1011.jpg",
+    "folder": "02_오사카",
+    "size": 14428298,
+    "path": "Photos/02_오사카/DSC_1011.jpg"
+  },
+  {
+    "name": "DSC_1039.jpg",
+    "folder": "02_오사카",
+    "size": 13201430,
+    "path": "Photos/02_오사카/DSC_1039.jpg"
+  },
+  {
+    "name": "DSC_1041.jpg",
+    "folder": "02_오사카",
+    "size": 13721230,
+    "path": "Photos/02_오사카/DSC_1041.jpg"
+  },
+  {
+    "name": "DSC_1044.jpg",
+    "folder": "02_오사카",
+    "size": 20159226,
+    "path": "Photos/02_오사카/DSC_1044.jpg"
+  },
+  {
+    "name": "DSC_1045.jpg",
+    "folder": "02_오사카",
+    "size": 11371462,
+    "path": "Photos/02_오사카/DSC_1045.jpg"
+  },
+  {
+    "name": "DSC_1047.jpg",
+    "folder": "02_오사카",
+    "size": 9478948,
+    "path": "Photos/02_오사카/DSC_1047.jpg"
+  },
+  {
+    "name": "DSC_1076.jpg",
+    "folder": "02_오사카",
+    "size": 20443561,
+    "path": "Photos/02_오사카/DSC_1076.jpg"
+  },
+  {
+    "name": "DSC_1077.jpg",
+    "folder": "02_오사카",
+    "size": 16949430,
+    "path": "Photos/02_오사카/DSC_1077.jpg"
+  },
+  {
+    "name": "DSC_1078.jpg",
+    "folder": "02_오사카",
+    "size": 20800276,
+    "path": "Photos/02_오사카/DSC_1078.jpg"
+  },
+  {
+    "name": "DSC_1079.jpg",
+    "folder": "02_오사카",
+    "size": 17705504,
+    "path": "Photos/02_오사카/DSC_1079.jpg"
+  },
+  {
+    "name": "DSC_1082.jpg",
+    "folder": "02_오사카",
+    "size": 13877755,
+    "path": "Photos/02_오사카/DSC_1082.jpg"
+  },
+  {
+    "name": "DSC_1085.jpg",
+    "folder": "02_오사카",
+    "size": 13000076,
+    "path": "Photos/02_오사카/DSC_1085.jpg"
+  },
+  {
+    "name": "DSC_1089.jpg",
+    "folder": "02_오사카",
+    "size": 13586958,
+    "path": "Photos/02_오사카/DSC_1089.jpg"
+  },
+  {
+    "name": "DSC_1092.jpg",
+    "folder": "02_오사카",
+    "size": 13480039,
+    "path": "Photos/02_오사카/DSC_1092.jpg"
+  },
+  {
+    "name": "DSC_1100.jpg",
+    "folder": "02_오사카",
+    "size": 18342536,
+    "path": "Photos/02_오사카/DSC_1100.jpg"
+  },
+  {
+    "name": "DSC_1106.jpg",
+    "folder": "02_오사카",
+    "size": 14454631,
+    "path": "Photos/02_오사카/DSC_1106.jpg"
+  },
+  {
+    "name": "DSC_1116.jpg",
+    "folder": "02_오사카",
+    "size": 11532385,
+    "path": "Photos/02_오사카/DSC_1116.jpg"
+  },
+  {
+    "name": "DSC_1228.jpg",
+    "folder": "02_오사카",
+    "size": 14460093,
+    "path": "Photos/02_오사카/DSC_1228.jpg"
+  },
+  {
+    "name": "DSC_1234.jpg",
+    "folder": "02_오사카",
+    "size": 10565891,
+    "path": "Photos/02_오사카/DSC_1234.jpg"
+  },
+  {
+    "name": "DSC_1239.jpg",
+    "folder": "02_오사카",
+    "size": 8061724,
+    "path": "Photos/02_오사카/DSC_1239.jpg"
+  },
+  {
+    "name": "DSC_1241.jpg",
+    "folder": "02_오사카",
+    "size": 10356358,
+    "path": "Photos/02_오사카/DSC_1241.jpg"
+  },
+  {
+    "name": "DSC_1253.jpg",
+    "folder": "02_오사카",
+    "size": 9732562,
+    "path": "Photos/02_오사카/DSC_1253.jpg"
+  },
+  {
+    "name": "DSC_1255.jpg",
+    "folder": "02_오사카",
+    "size": 11949219,
+    "path": "Photos/02_오사카/DSC_1255.jpg"
+  },
+  {
+    "name": "DSC_1258.jpg",
+    "folder": "02_오사카",
+    "size": 11103062,
+    "path": "Photos/02_오사카/DSC_1258.jpg"
+  },
+  {
+    "name": "DSC_1262.jpg",
+    "folder": "02_오사카",
+    "size": 8968010,
+    "path": "Photos/02_오사카/DSC_1262.jpg"
+  },
+  {
+    "name": "DSC_1263.jpg",
+    "folder": "02_오사카",
+    "size": 11856437,
+    "path": "Photos/02_오사카/DSC_1263.jpg"
+  },
+  {
+    "name": "DSC_1280.jpg",
+    "folder": "02_오사카",
+    "size": 13502444,
+    "path": "Photos/02_오사카/DSC_1280.jpg"
+  },
+  {
+    "name": "DSC_1283.jpg",
+    "folder": "02_오사카",
+    "size": 5592329,
+    "path": "Photos/02_오사카/DSC_1283.jpg"
+  },
+  {
+    "name": "DSC_1332.jpg",
+    "folder": "02_오사카",
+    "size": 4944219,
+    "path": "Photos/02_오사카/DSC_1332.jpg"
+  },
+  {
+    "name": "DSC_1360.jpg",
+    "folder": "02_오사카",
+    "size": 5038522,
+    "path": "Photos/02_오사카/DSC_1360.jpg"
+  },
+  {
+    "name": "DSC_1700.jpg",
+    "folder": "02_오사카",
+    "size": 17325459,
+    "path": "Photos/02_오사카/DSC_1700.jpg"
+  },
+  {
     "name": "DSC_1750.jpg",
     "folder": "03_나라",
     "size": 15043734,
@@ -1456,8 +1920,22 @@
           var panels = {
             photos: document.getElementById("panel-photos"),
             memos: document.getElementById("panel-memos"),
-            info: document.getElementById("panel-info")
+            info: document.getElementById("panel-info"),
+            guestbook: document.getElementById("panel-guestbook")
           };
+
+          var sideGbCount = document.getElementById("sideGbCount");
+          var gbNotice = document.getElementById("gbNotice");
+          var gbForm = document.getElementById("gbForm");
+          var gbNick = document.getElementById("gbNick");
+          var gbMsg = document.getElementById("gbMsg");
+          var gbChar = document.getElementById("gbChar");
+          var gbSubmit = document.getElementById("gbSubmit");
+          var gbList = document.getElementById("gbList");
+          var gbEmpty = document.getElementById("gbEmpty");
+          var gbEntries = [];
+          var gbLoaded = false;
+          var gbSubmitting = false;
 
           var photoGrid = document.getElementById("photoGrid");
           var photoEmpty = document.getElementById("photoEmpty");
@@ -1557,10 +2035,10 @@
           }
 
           function resolveImageUrl(item) {
-            if (isOnGitHubPages() && item.path) {
+            if (item && item.path) {
               return "./" + encodePath(item.path);
             }
-            return item.download_url || ("./" + encodePath(item.path || ""));
+            return item && item.download_url ? item.download_url : "";
           }
 
           function getJson(url, onDone) {
@@ -1634,9 +2112,7 @@
                 name: sp.name,
                 folder: f,
                 size: formatBytes(sp.size),
-                url: isOnGitHubPages()
-                  ? ("./" + encodePath(sp.path))
-                  : ("https://raw.githubusercontent.com/" + CONFIG.GITHUB_OWNER + "/" + CONFIG.GITHUB_REPO + "/" + CONFIG.BRANCH + "/" + encodePath(sp.path))
+                url: "./" + encodePath(sp.path)
               });
             }
             folderNames.sort();
@@ -1964,6 +2440,7 @@
             panels.photos.className = "panel" + (activeDrive === "photos" ? " active" : "");
             panels.memos.className = "panel" + (activeDrive === "memos" ? " active" : "");
             panels.info.className = "panel" + (activeDrive === "info" ? " active" : "");
+            panels.guestbook.className = "panel" + (activeDrive === "guestbook" ? " active" : "");
 
             if (activeDrive === "photos") {
               if (activeSeries === "ALL") {
@@ -1981,15 +2458,170 @@
               pathText.textContent = "김산산의 외장하드 ▸ E:\\ 메모";
               mobileSubtitle.textContent = "E:\\ 메모 · 항목 " + memos.length + "개 · 읽기 전용";
               statusCount.textContent = "항목 " + memos.length + "개 · 읽기 전용";
-            } else {
+            } else if (activeDrive === "info") {
               desktopTitle.textContent = "F:\\ 정보";
               pathText.textContent = "김산산의 외장하드 ▸ F:\\ 정보";
               mobileSubtitle.textContent = "F:\\ 정보 · 항목 1개 · 읽기 전용";
               statusCount.textContent = "항목 1개 · 읽기 전용";
+            } else {
+              desktopTitle.textContent = "G:\\ 방명록";
+              pathText.textContent = "김산산의 외장하드 ▸ G:\\ 방명록";
+              mobileSubtitle.textContent = "G:\\ 방명록 · 항목 " + gbEntries.length + "개";
+              statusCount.textContent = "항목 " + gbEntries.length + "개";
             }
 
             backBtn.disabled = navIdx <= 0;
             fwdBtn.disabled = navIdx >= navStack.length - 1;
+          }
+
+          function renderGuestbook() {
+            sideGbCount.textContent = String(gbEntries.length);
+            var hasApi = !!(CONFIG.GUESTBOOK_API_URL && CONFIG.GUESTBOOK_API_URL.replace(/\s+/g, ""));
+            gbNotice.style.display = hasApi ? "none" : "block";
+            gbNick.disabled = !hasApi || gbSubmitting;
+            gbMsg.disabled = !hasApi || gbSubmitting;
+            gbSubmit.disabled = !hasApi || gbSubmitting;
+
+            gbList.innerHTML = "";
+            if (!gbEntries.length) {
+              gbList.style.display = "none";
+              gbEmpty.style.display = hasApi ? "block" : "none";
+            } else {
+              gbEmpty.style.display = "none";
+              gbList.style.display = "block";
+              for (var i = 0; i < gbEntries.length; i++) {
+                var e = gbEntries[i];
+                var row = document.createElement("div");
+                row.className = "gb-entry";
+
+                var head = document.createElement("div");
+                head.className = "gb-entry-head";
+
+                var nick = document.createElement("span");
+                nick.className = "gb-nick";
+                nick.textContent = String(e.nickname || "");
+
+                var tm = document.createElement("span");
+                tm.className = "gb-time";
+                tm.textContent = String(e.timestamp || "");
+
+                head.appendChild(nick);
+                head.appendChild(tm);
+
+                var msg = document.createElement("div");
+                msg.className = "gb-msg";
+                msg.textContent = String(e.message || "");
+
+                row.appendChild(head);
+                row.appendChild(msg);
+                gbList.appendChild(row);
+              }
+            }
+
+            if (activeDrive === "guestbook") {
+              mobileSubtitle.textContent = "G:\\ 방명록 · 항목 " + gbEntries.length + "개";
+              statusCount.textContent = "항목 " + gbEntries.length + "개";
+            }
+          }
+
+          function loadGuestbook() {
+            var url = (CONFIG.GUESTBOOK_API_URL || "").replace(/\s+/g, "");
+            if (!url || gbLoaded) {
+              renderGuestbook();
+              return;
+            }
+            gbEmpty.textContent = "불러오는 중...";
+            gbEmpty.style.display = "block";
+            try {
+              var xhr = new XMLHttpRequest();
+              xhr.open("GET", url, true);
+              xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                gbLoaded = true;
+                gbEmpty.textContent = "아직 남겨진 방명록이 없습니다.";
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  try {
+                    var res = JSON.parse(xhr.responseText);
+                    if (res && res.ok && res.entries) {
+                      gbEntries = res.entries;
+                    }
+                  } catch (e) {}
+                }
+                renderGuestbook();
+              };
+              xhr.onerror = function () {
+                gbLoaded = true;
+                gbEmpty.textContent = "방명록을 불러오지 못했습니다.";
+                renderGuestbook();
+              };
+              xhr.send();
+            } catch (err) {
+              gbLoaded = true;
+              renderGuestbook();
+            }
+          }
+
+          function submitGuestbook(evt) {
+            if (evt && evt.preventDefault) evt.preventDefault();
+            var url = (CONFIG.GUESTBOOK_API_URL || "").replace(/\s+/g, "");
+            if (!url || gbSubmitting) return;
+
+            var nickVal = (gbNick.value || "").replace(/^\s+|\s+$/g, "");
+            var msgVal = (gbMsg.value || "").replace(/^\s+|\s+$/g, "");
+            if (!nickVal) {
+              showToast("닉네임을 입력해 주세요.");
+              return;
+            }
+            if (!msgVal) {
+              showToast("내용을 입력해 주세요.");
+              return;
+            }
+
+            gbSubmitting = true;
+            gbSubmit.textContent = "저장 중...";
+            renderGuestbook();
+
+            try {
+              var xhr = new XMLHttpRequest();
+              xhr.open("POST", url, true);
+              xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+              xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                gbSubmitting = false;
+                gbSubmit.textContent = "남기기";
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  try {
+                    var res = JSON.parse(xhr.responseText);
+                    if (res && res.ok && res.entry) {
+                      gbEntries.unshift(res.entry);
+                      gbNick.value = "";
+                      gbMsg.value = "";
+                      gbChar.textContent = "0 / 300";
+                      showToast("방명록이 등록되었습니다.");
+                    } else {
+                      showToast("등록에 실패했습니다.");
+                    }
+                  } catch (e) {
+                    showToast("등록에 실패했습니다.");
+                  }
+                } else {
+                  showToast("등록에 실패했습니다.");
+                }
+                renderGuestbook();
+              };
+              xhr.onerror = function () {
+                gbSubmitting = false;
+                gbSubmit.textContent = "남기기";
+                showToast("네트워크 오류가 발생했습니다.");
+                renderGuestbook();
+              };
+              xhr.send(JSON.stringify({ nickname: nickVal, message: msgVal }));
+            } catch (err) {
+              gbSubmitting = false;
+              gbSubmit.textContent = "남기기";
+              showToast("등록에 실패했습니다.");
+              renderGuestbook();
+            }
           }
 
           function goTo(drive, series, push) {
@@ -2003,6 +2635,7 @@
               navIdx = navStack.length - 1;
             }
             renderFoldersAndPhotos();
+            if (drive === "guestbook") loadGuestbook();
           }
 
           function openLb(idx) {
@@ -2078,6 +2711,7 @@
               activeDrive = navStack[navIdx].drive;
               activeSeries = navStack[navIdx].series;
               renderFoldersAndPhotos();
+              if (activeDrive === "guestbook") loadGuestbook();
             }
           });
 
@@ -2121,9 +2755,19 @@
             }
           });
 
+          if (gbMsg) {
+            gbMsg.addEventListener("input", function () {
+              gbChar.textContent = (gbMsg.value ? gbMsg.value.length : 0) + " / 300";
+            });
+          }
+          if (gbForm) {
+            gbForm.addEventListener("submit", submitGuestbook);
+          }
+
           initStaticPhotos();
           renderFoldersAndPhotos();
           renderMemos();
+          renderGuestbook();
           loadMemosSilent();
         } catch (err) {
           if (window.console && console.error) console.error(err);
