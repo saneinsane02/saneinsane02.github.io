@@ -326,6 +326,41 @@
       font-size: 12px;
     }
 
+    .info-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      word-break: break-all;
+    }
+
+    .info-link:hover {
+      color: var(--ios-blue);
+      text-decoration-color: var(--ios-blue);
+    }
+
+    .info-sub-note {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ig-btn {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .view-toggle {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -918,7 +953,8 @@
       </div>
 
       <div class="sidebar-footer">
-        <button type="button" class="ig-btn" id="igSidebarBtn">@poongbebak-san</button>
+        <a class="ig-btn" href="https://www.instagram.com/poongbebak_san/" target="_blank" rel="noopener noreferrer">@poongbebak_san</a>
+        <a class="ig-btn" href="https://blog.naver.com/saneinsane02" target="_blank" rel="noopener noreferrer">blog.naver.com/saneinsane02</a>
       </div>
     </aside>
 
@@ -1012,7 +1048,14 @@
             <div class="info-row">
               <div class="info-key">Instagram</div>
               <div class="info-val mono">
-                <button type="button" id="igInfoBtn" style="text-decoration: underline;">@poongbebak-san</button>
+                <a class="info-link" href="https://www.instagram.com/poongbebak_san/" target="_blank" rel="noopener noreferrer">@poongbebak_san</a>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">블로그</div>
+              <div class="info-val mono">
+                <a class="info-link" href="https://blog.naver.com/saneinsane02" target="_blank" rel="noopener noreferrer">https://blog.naver.com/saneinsane02</a>
+                <span class="info-sub-note">(나정도면 추가해도 되겠다 싶은 사람만 추가하세요)</span>
               </div>
             </div>
             <div class="info-row">
@@ -1093,7 +1136,7 @@
       BRANCH: "main",
       PHOTOS_DIR: "Photos",
       NOTES_DIR: "notes",
-      INSTAGRAM_HANDLE: "@poongbebak-san"
+      INSTAGRAM_HANDLE: "@poongbebak_san"
     };
 
     (function () {
@@ -1701,10 +1744,7 @@
             }
           });
 
-          var igSide = document.getElementById("igSidebarBtn");
-          var igInf = document.getElementById("igInfoBtn");
-          if (igSide) igSide.addEventListener("click", copyHandle);
-          if (igInf) igInf.addEventListener("click", copyHandle);
+
 
           lbClose.addEventListener("click", closeLb);
           lbPrev.addEventListener("click", function () {
