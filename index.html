@@ -398,7 +398,9 @@
     }
 
     .gb-input {
-      max-width: 220px;
+      width: 100%;
+      max-width: 260px;
+      box-sizing: border-box;
     }
 
     .gb-textarea {
@@ -457,13 +459,18 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 4px 12px;
     }
 
     .gb-nick {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-primary);
+      min-width: 0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-height: 1.4;
     }
 
     .gb-time {
@@ -471,14 +478,16 @@
       font-size: 10.5px;
       color: var(--text-tertiary);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .gb-msg {
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: var(--text-primary);
       white-space: pre-wrap;
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .info-sub-note {
@@ -903,6 +912,34 @@
         gap: 3px;
       }
 
+      .gb-form {
+        padding: 14px;
+      }
+
+      .gb-input {
+        max-width: none;
+        width: 100%;
+        font-size: 16px;
+      }
+
+      .gb-textarea {
+        font-size: 16px;
+      }
+
+      .gb-entry {
+        padding: 13px 14px;
+      }
+
+      .gb-entry-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .gb-nick {
+        width: 100%;
+      }
+
       .ios-tabbar {
         position: fixed;
         left: 0;
@@ -1078,13 +1115,13 @@
           <span class="sidebar-item-name">E:\ 메모</span>
           <span class="sidebar-count" id="sideMemoCount">0</span>
         </button>
-        <button type="button" class="sidebar-item" data-drive="info">
-          <span class="sidebar-item-name">F:\ 정보</span>
-          <span class="sidebar-count">1</span>
-        </button>
         <button type="button" class="sidebar-item" data-drive="guestbook">
-          <span class="sidebar-item-name">G:\ 방명록</span>
+          <span class="sidebar-item-name">F:\ 방명록</span>
           <span class="sidebar-count" id="sideGbCount">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-drive="info">
+          <span class="sidebar-item-name">G:\ 정보</span>
+          <span class="sidebar-count">1</span>
         </button>
       </div>
 
@@ -1176,7 +1213,7 @@
           </div>
         </section>
 
-        <!-- F:\ 정보 -->
+        <!-- G:\ 정보 -->
         <section class="panel" id="panel-info">
           <div class="info-card">
             <div class="info-header">
@@ -1215,7 +1252,7 @@
           </div>
         </section>
 
-        <!-- G:\ 방명록 -->
+        <!-- F:\ 방명록 -->
         <section class="panel" id="panel-guestbook">
           <div class="gb-wrap">
             <div class="gb-notice" id="gbNotice" style="display: none;">
@@ -1265,19 +1302,19 @@
         </svg>
         <span>E:\ 메모</span>
       </button>
+      <button type="button" class="ios-tab" data-mobile-drive="guestbook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>F:\ 방명록</span>
+      </button>
       <button type="button" class="ios-tab" data-mobile-drive="info">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
           <line x1="12" y1="11" x2="12" y2="16"></line>
           <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"></circle>
         </svg>
-        <span>F:\ 정보</span>
-      </button>
-      <button type="button" class="ios-tab" data-mobile-drive="guestbook">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>G:\ 방명록</span>
+        <span>G:\ 정보</span>
       </button>
     </nav>
   </div>
@@ -2459,19 +2496,51 @@
               mobileSubtitle.textContent = "E:\\ 메모 · 항목 " + memos.length + "개 · 읽기 전용";
               statusCount.textContent = "항목 " + memos.length + "개 · 읽기 전용";
             } else if (activeDrive === "info") {
-              desktopTitle.textContent = "F:\\ 정보";
-              pathText.textContent = "김산산의 외장하드 ▸ F:\\ 정보";
-              mobileSubtitle.textContent = "F:\\ 정보 · 항목 1개 · 읽기 전용";
+              desktopTitle.textContent = "G:\\ 정보";
+              pathText.textContent = "김산산의 외장하드 ▸ G:\\ 정보";
+              mobileSubtitle.textContent = "G:\\ 정보 · 항목 1개 · 읽기 전용";
               statusCount.textContent = "항목 1개 · 읽기 전용";
             } else {
-              desktopTitle.textContent = "G:\\ 방명록";
-              pathText.textContent = "김산산의 외장하드 ▸ G:\\ 방명록";
-              mobileSubtitle.textContent = "G:\\ 방명록 · 항목 " + gbEntries.length + "개";
+              desktopTitle.textContent = "F:\\ 방명록";
+              pathText.textContent = "김산산의 외장하드 ▸ F:\\ 방명록";
+              mobileSubtitle.textContent = "F:\\ 방명록 · 항목 " + gbEntries.length + "개";
               statusCount.textContent = "항목 " + gbEntries.length + "개";
             }
 
             backBtn.disabled = navIdx <= 0;
             fwdBtn.disabled = navIdx >= navStack.length - 1;
+          }
+
+          function formatGuestbookTime(raw) {
+            if (!raw) return "";
+            var s = String(raw).replace(/^\s+|\s+$/g, "");
+            // Strip parenthesized timezone names like (한국 표준시) or (Korean Standard Time)
+            var cleaned = s.replace(/\s*\([^)]*\)\s*$/, "");
+            // Already YYYY-MM-DD HH:mm or YYYY.MM.DD HH:mm
+            var m = cleaned.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/);
+            if (m) {
+              var yy = m[1];
+              var mo = (m[2].length === 1 ? "0" : "") + m[2];
+              var dy = (m[3].length === 1 ? "0" : "") + m[3];
+              var hh = m[4] ? ((m[4].length === 1 ? "0" : "") + m[4]) : "";
+              var mm = m[5] || "";
+              return hh ? (yy + "." + mo + "." + dy + " " + hh + ":" + mm) : (yy + "." + mo + "." + dy);
+            }
+            // Fallback Date.parse for "Sun Dec 27 2026 21:36:00 GMT+0900"
+            var parsed = new Date(cleaned);
+            if (!isNaN(parsed.getTime())) {
+              var py = parsed.getFullYear();
+              var pmo = String(parsed.getMonth() + 1);
+              if (pmo.length === 1) pmo = "0" + pmo;
+              var pdy = String(parsed.getDate());
+              if (pdy.length === 1) pdy = "0" + pdy;
+              var phh = String(parsed.getHours());
+              if (phh.length === 1) phh = "0" + phh;
+              var pmm = String(parsed.getMinutes());
+              if (pmm.length === 1) pmm = "0" + pmm;
+              return py + "." + pmo + "." + pdy + " " + phh + ":" + pmm;
+            }
+            return cleaned;
           }
 
           function renderGuestbook() {
@@ -2503,7 +2572,7 @@
 
                 var tm = document.createElement("span");
                 tm.className = "gb-time";
-                tm.textContent = String(e.timestamp || "");
+                tm.textContent = formatGuestbookTime(e.timestamp);
 
                 head.appendChild(nick);
                 head.appendChild(tm);
@@ -2519,7 +2588,7 @@
             }
 
             if (activeDrive === "guestbook") {
-              mobileSubtitle.textContent = "G:\\ 방명록 · 항목 " + gbEntries.length + "개";
+              mobileSubtitle.textContent = "F:\\ 방명록 · 항목 " + gbEntries.length + "개";
               statusCount.textContent = "항목 " + gbEntries.length + "개";
             }
           }
