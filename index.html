@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>김산산의 외장하드</title>
+  <style>
+    :root {
+      --desk-bg: #EAEAE6;
+      --win-bg: #FFFFFF;
+      --sidebar-bg: #F5F5F3;
+      --toolbar-bg: #FAFAFA;
+      --statusbar-bg: #F6F6F4;
+      --tabbar-bg: #F9F9FB;
+      --surface: #F3F3F6;
+      --surface-hover: #EAEAEF;
+      --selection-bg: rgba(0, 0, 0, 0.07);
+      --ios-blue: #007AFF;
+      --ios-blue-soft: rgba(0, 122, 255, 0.12);
+      --text-primary: #1C1C1E;
+      --text-secondary: #6C6C70;
+      --text-tertiary: #98989D;
+      --border: rgba(0, 0, 0, 0.1);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --frame-bg: #EFEFEA;
+      --lightbox-bg: rgba(250, 250, 248, 0.99);
+      --toast-bg: #1C1C1E;
+      --toast-text: #FFFFFF;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --desk-bg: #0E0E10;
+      --win-bg: #000000;
+      --sidebar-bg: #161618;
+      --toolbar-bg: #1C1C1E;
+      --statusbar-bg: #161618;
+      --tabbar-bg: #141416;
+      --surface: #1C1C1E;
+      --surface-hover: #262629;
+      --selection-bg: rgba(255, 255, 255, 0.12);
+      --ios-blue: #0A84FF;
+      --ios-blue-soft: rgba(10, 132, 255, 0.2);
+      --text-primary: #F2F2F7;
+      --text-secondary: #98989D;
+      --text-tertiary: #636366;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --frame-bg: #1C1C1E;
+      --lightbox-bg: rgba(10, 10, 12, 0.99);
+      --toast-bg: #F2F2F7;
+      --toast-text: #111113;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--desk-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, a {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =========================================
+       SHARED CONTENT STYLES
+       ========================================= */
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 52px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .empty-state-path {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .photo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      text-align: left;
+      padding: 4px;
+      border-radius: 9px;
+    }
+
+    .photo-card:hover {
+      background-color: var(--surface);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 7px;
+      overflow: hidden;
+      background-color: var(--frame-bg);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 2px;
+      min-width: 0;
+    }
+
+    .photo-name {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-grid.list-mode {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .photo-grid.list-mode .photo-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-radius: 0;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--win-bg);
+    }
+
+    .photo-grid.list-mode .photo-card:last-child {
+      border-bottom: none;
+    }
+
+    .photo-grid.list-mode .photo-frame {
+      width: 48px;
+      height: 34px;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
+
+    .photo-grid.list-mode .photo-meta {
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Memos */
+    .memo-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background-color: var(--win-bg);
+    }
+
+    .memo-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .memo-row:last-child {
+      border-bottom: none;
+    }
+
+    .memo-row.active {
+      background-color: var(--selection-bg);
+      font-weight: 500;
+    }
+
+    .memo-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .memo-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .note-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      padding: 18px 20px;
+      max-width: 720px;
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    .note-body {
+      font-size: 13.5px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    /* Info */
+    .info-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface);
+      max-width: 640px;
+      overflow: hidden;
+    }
+
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 16px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      width: 108px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .info-val {
+      color: var(--text-primary);
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .info-val.mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      background-color: var(--surface);
+    }
+
+    .view-toggle.hidden {
+      display: none;
+    }
+
+    .view-btn {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .view-btn.active {
+      background-color: var(--win-bg);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-btn {
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background-color: var(--win-bg);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       DESKTOP: macOS FINDER (min-width: 768px)
+       ========================================= */
+    @media (min-width: 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .finder-window {
+        width: 100%;
+        max-width: 1220px;
+        margin: 0 auto;
+        background-color: var(--win-bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.09);
+        display: flex;
+        min-height: 640px;
+        overflow: hidden;
+      }
+
+      .sidebar {
+        width: 218px;
+        flex-shrink: 0;
+        background-color: var(--sidebar-bg);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        padding: 16px 12px 14px;
+      }
+
+      .traffic-lights {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 2px 6px 18px;
+      }
+
+      .tl {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .tl.red { background-color: #FF5F57; }
+      .tl.yellow { background-color: #FEBC2E; }
+      .tl.green { background-color: #28C840; }
+
+      .sidebar-group {
+        margin-bottom: 18px;
+      }
+
+      .sidebar-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-tertiary);
+        padding: 0 8px 6px;
+      }
+
+      .sidebar-root {
+        padding: 6px 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 2px;
+      }
+
+      .sidebar-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-size: 12.5px;
+        color: var(--text-primary);
+        text-align: left;
+        margin-bottom: 2px;
+        gap: 8px;
+      }
+
+      .sidebar-item:hover {
+        background-color: var(--surface-hover);
+      }
+
+      .sidebar-item.active {
+        background-color: var(--selection-bg);
+        font-weight: 600;
+      }
+
+      .sidebar-item-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sidebar-count {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-tertiary);
+        flex-shrink: 0;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .ig-btn {
+        width: 100%;
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-secondary);
+        text-align: left;
+      }
+
+      .ig-btn:hover {
+        background-color: var(--surface-hover);
+        color: var(--text-primary);
+      }
+
+      .main-pane {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--win-bg);
+      }
+
+      .desktop-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 18px;
+        background-color: var(--toolbar-bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .nav-arrows {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        overflow: hidden;
+      }
+
+      .nav-arrow {
+        width: 28px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+
+      .nav-arrow:first-child {
+        border-right: 1px solid var(--border);
+      }
+
+      .nav-arrow:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+
+      .toolbar-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .toolbar-badge {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-tertiary);
+      }
+
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .content {
+        flex: 1;
+        padding: 24px;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 18px;
+        align-items: start;
+      }
+
+      .statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 18px;
+        background-color: var(--statusbar-bg);
+        border-top: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--text-secondary);
+      }
+
+      .ios-header,
+      .ios-pills,
+      .ios-tabbar {
+        display: none;
+      }
+    }
+
+    /* =========================================
+       MOBILE: iOS FILES ("파일") (max-width: 767px)
+       ========================================= */
+    @media (max-width: 767px) {
+      body {
+        background-color: var(--win-bg);
+        padding: 0;
+      }
+
+      .finder-window {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--win-bg);
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .desktop-toolbar,
+      .statusbar {
+        display: none;
+      }
+
+      .main-pane {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .ios-header {
+        padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+        background-color: var(--win-bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ios-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .ios-large-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        line-height: 1.2;
+      }
+
+      .ios-subtitle {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 3px;
+      }
+
+      .ios-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .ios-pills {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background-color: var(--win-bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ios-pills.hidden {
+        display: none;
+      }
+
+      .ios-pill {
+        padding: 6px 13px;
+        border-radius: 999px;
+        background-color: var(--surface);
+        color: var(--text-secondary);
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ios-pill.active {
+        background-color: var(--ios-blue-soft);
+        color: var(--ios-blue);
+        font-weight: 600;
+      }
+
+      .content {
+        flex: 1;
+        padding: 14px 14px calc(88px + env(safe-area-inset-bottom));
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 11px;
+        align-items: start;
+      }
+
+      .photo-card {
+        padding: 0;
+        border-radius: 0;
+        gap: 5px;
+      }
+
+      .photo-card:hover {
+        background-color: transparent;
+      }
+
+      .photo-frame {
+        border-radius: 8px;
+      }
+
+      .photo-name {
+        font-size: 11px;
+      }
+
+      .photo-sub {
+        font-size: 10.5px;
+      }
+
+      .info-row {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .ios-tabbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 80;
+        background-color: var(--tabbar-bg);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
+      }
+
+      .ios-tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: var(--text-tertiary);
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 4px;
+      }
+
+      .ios-tab svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .ios-tab.active {
+        color: var(--ios-blue);
+        font-weight: 600;
+      }
+    }
+
+    /* =========================================
+       LIGHTBOX MODAL
+       ========================================= */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 999;
+      background-color: var(--lightbox-bg);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .lb-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .lb-close {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background-color: var(--win-bg);
+      font-size: 12px;
+    }
+
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 0;
+      min-height: 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      background-color: var(--frame-bg);
+    }
+
+    .lb-bottom {
+      text-align: center;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .lb-filename {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .lb-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .lb-nav {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .lb-nav-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background-color: var(--win-bg);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="finder-window">
+    <!-- Desktop Sidebar (macOS Finder) -->
+    <aside class="sidebar" aria-label="사이드바">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="tl red"></span>
+        <span class="tl yellow"></span>
+        <span class="tl green"></span>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">위치</div>
+        <div class="sidebar-root">김산산의 외장하드</div>
+        <button type="button" class="sidebar-item active" data-drive="photos" data-series="ALL">
+          <span class="sidebar-item-name">D:\ 사진</span>
+          <span class="sidebar-count" id="sidePhotoCount">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-drive="memos">
+          <span class="sidebar-item-name">E:\ 메모</span>
+          <span class="sidebar-count" id="sideMemoCount">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-drive="info">
+          <span class="sidebar-item-name">F:\ 정보</span>
+          <span class="sidebar-count">1</span>
+        </button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">폴더</div>
+        <div id="sidebarFolders">
+          <button type="button" class="sidebar-item active" data-folder="ALL">
+            <span class="sidebar-item-name">전체</span>
+            <span class="sidebar-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="ig-btn" id="igSidebarBtn">@poongbebak-san</button>
+      </div>
+    </aside>
+
+    <!-- Main Pane -->
+    <div class="main-pane">
+      <!-- Desktop Finder Toolbar -->
+      <header class="desktop-toolbar">
+        <div class="toolbar-left">
+          <div class="nav-arrows">
+            <button type="button" class="nav-arrow" id="backBtn" aria-label="뒤로" disabled>‹</button>
+            <button type="button" class="nav-arrow" id="fwdBtn" aria-label="앞으로" disabled>›</button>
+          </div>
+          <h1 class="toolbar-title" id="desktopTitle">D:\ 사진</h1>
+          <span class="toolbar-badge">읽기 전용</span>
+        </div>
+        <div class="toolbar-right">
+          <div class="view-toggle" id="desktopViewToggle">
+            <button type="button" class="view-btn active" data-view="grid">격자</button>
+            <button type="button" class="view-btn" data-view="list">목록</button>
+          </div>
+          <button type="button" class="theme-btn" data-theme-toggle="1">DARK</button>
+        </div>
+      </header>
+
+      <!-- Mobile iOS Files Header -->
+      <header class="ios-header">
+        <div class="ios-header-top">
+          <div>
+            <div class="ios-large-title">김산산의 외장하드</div>
+            <div class="ios-subtitle" id="mobileSubtitle">D:\ 사진 · 읽기 전용</div>
+          </div>
+          <div class="ios-actions">
+            <div class="view-toggle" id="mobileViewToggle">
+              <button type="button" class="view-btn active" data-view="grid">격자</button>
+              <button type="button" class="view-btn" data-view="list">목록</button>
+            </div>
+            <button type="button" class="theme-btn" data-theme-toggle="1">DARK</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Folder Pills -->
+      <nav class="ios-pills" id="iosPills" aria-label="폴더 필터">
+        <button type="button" class="ios-pill active" data-mobile-series="ALL">전체</button>
+      </nav>
+
+      <!-- Main Content (Static-first fallback never blank) -->
+      <main class="content">
+        <!-- D:\ 사진 -->
+        <section class="panel active" id="panel-photos">
+          <div id="photoGrid" class="photo-grid"></div>
+          <div id="photoEmpty" class="empty-state">
+            아직 올라온 사진이 없습니다. GitHub의 photos/ 폴더에 JPG를 끌어다 놓아주세요.
+            <span class="empty-state-path">saneinsane02/saneinsane02.github.io/photos/</span>
+          </div>
+        </section>
+
+        <!-- E:\ 메모 -->
+        <section class="panel" id="panel-memos">
+          <div id="memoListWrap" style="display: none;">
+            <div class="memo-list" id="memoList"></div>
+            <article class="note-box">
+              <div class="note-header">
+                <span id="noteTitle">메모</span>
+                <span id="noteMeta">UTF-8</span>
+              </div>
+              <div class="note-body" id="noteBody"></div>
+            </article>
+          </div>
+          <div id="memoEmpty" class="empty-state">
+            아직 올라온 메모가 없습니다. GitHub의 notes/ 폴더에 .txt 파일을 넣어주세요.
+            <span class="empty-state-path">saneinsane02/saneinsane02.github.io/notes/</span>
+          </div>
+        </section>
+
+        <!-- F:\ 정보 -->
+        <section class="panel" id="panel-info">
+          <div class="info-card">
+            <div class="info-header">
+              <span>읽어보기.info</span>
+              <span>READ ONLY</span>
+            </div>
+            <div class="info-row">
+              <div class="info-key">이름</div>
+              <div class="info-val">김산산의 외장하드</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">설명</div>
+              <div class="info-val">사진이랑 메모 모아두는 곳. 읽기 전용.</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Instagram</div>
+              <div class="info-val mono">
+                <button type="button" id="igInfoBtn" style="text-decoration: underline;">@poongbebak-san</button>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">주소</div>
+              <div class="info-val mono">https://saneinsane02.github.io</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">권한</div>
+              <div class="info-val mono">읽기 전용 · 수정 불가</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Desktop Bottom Finder Statusbar -->
+      <footer class="statusbar">
+        <div id="pathText">김산산의 외장하드 ▸ D:\ 사진</div>
+        <div id="statusCount">항목 0개 · 읽기 전용</div>
+      </footer>
+    </div>
+
+    <!-- Mobile Fixed iOS Files Bottom Tab Bar -->
+    <nav class="ios-tabbar" aria-label="하단 탭">
+      <button type="button" class="ios-tab active" data-mobile-drive="photos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <circle cx="8.5" cy="9" r="1.4"></circle>
+          <path d="M21 15l-5-5L5 20"></path>
+        </svg>
+        <span>D:\ 사진</span>
+      </button>
+      <button type="button" class="ios-tab" data-mobile-drive="memos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span>E:\ 메모</span>
+      </button>
+      <button type="button" class="ios-tab" data-mobile-drive="info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="11" x2="12" y2="16"></line>
+          <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>F:\ 정보</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-top">
+      <div class="lb-counter" id="lbCounter">01 / 01</div>
+      <button type="button" class="lb-close" id="lbClose">닫기 ✕</button>
+    </div>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-bottom">
+      <div class="lb-filename" id="lbFilename"></div>
+      <div class="lb-meta" id="lbMeta"></div>
+      <div class="lb-nav">
+        <button type="button" class="lb-nav-btn" id="lbPrev">← 이전</button>
+        <button type="button" class="lb-nav-btn" id="lbNext">다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================
+       CONFIG — GitHub Pages Repository Settings
+       ========================================= */
+    var CONFIG = {
+      GITHUB_OWNER: "saneinsane02",
+      GITHUB_REPO: "saneinsane02.github.io",
+      BRANCH: "main",
+      PHOTOS_DIR: "photos",
+      NOTES_DIR: "notes",
+      INSTAGRAM_HANDLE: "@poongbebak-san"
+    };
+
+    (function () {
+      "use strict";
+
+      function init() {
+        try {
+          var root = document.documentElement;
+          var desktopTitle = document.getElementById("desktopTitle");
+          var mobileSubtitle = document.getElementById("mobileSubtitle");
+          var pathText = document.getElementById("pathText");
+          var statusCount = document.getElementById("statusCount");
+          var sidePhotoCount = document.getElementById("sidePhotoCount");
+          var sideMemoCount = document.getElementById("sideMemoCount");
+          var sidebarFolders = document.getElementById("sidebarFolders");
+          var iosPills = document.getElementById("iosPills");
+
+          var desktopViewToggle = document.getElementById("desktopViewToggle");
+          var mobileViewToggle = document.getElementById("mobileViewToggle");
+          var viewBtns = document.querySelectorAll("[data-view]");
+          var themeBtns = document.querySelectorAll("[data-theme-toggle]");
+          var backBtn = document.getElementById("backBtn");
+          var fwdBtn = document.getElementById("fwdBtn");
+
+          var panels = {
+            photos: document.getElementById("panel-photos"),
+            memos: document.getElementById("panel-memos"),
+            info: document.getElementById("panel-info")
+          };
+
+          var photoGrid = document.getElementById("photoGrid");
+          var photoEmpty = document.getElementById("photoEmpty");
+          var memoListWrap = document.getElementById("memoListWrap");
+          var memoList = document.getElementById("memoList");
+          var memoEmpty = document.getElementById("memoEmpty");
+          var noteTitle = document.getElementById("noteTitle");
+          var noteMeta = document.getElementById("noteMeta");
+          var noteBody = document.getElementById("noteBody");
+
+          var driveSideBtns = document.querySelectorAll(".sidebar-item[data-drive]");
+          var mobileTabs = document.querySelectorAll("[data-mobile-drive]");
+
+          var lightbox = document.getElementById("lightbox");
+          var lbStage = document.getElementById("lbStage");
+          var lbCounter = document.getElementById("lbCounter");
+          var lbFilename = document.getElementById("lbFilename");
+          var lbMeta = document.getElementById("lbMeta");
+          var lbClose = document.getElementById("lbClose");
+          var lbPrev = document.getElementById("lbPrev");
+          var lbNext = document.getElementById("lbNext");
+          var toast = document.getElementById("toast");
+
+          var IMG_RE = /\.(jpg|jpeg|png|webp|gif)$/i;
+          var TXT_RE = /\.txt$/i;
+
+          var photos = [];
+          var folders = [];
+          var memos = [];
+          var activeMemoIdx = 0;
+
+          var activeDrive = "photos";
+          var activeSeries = "ALL";
+          var viewMode = "grid";
+          var navStack = [{ drive: "photos", series: "ALL" }];
+          var navIdx = 0;
+          var visiblePhotos = [];
+          var lbIdx = 0;
+          var toastTimer = null;
+
+          function showToast(msg) {
+            toast.textContent = msg;
+            toast.className = "toast show";
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+              toast.className = "toast";
+            }, 1800);
+          }
+
+          function copyHandle() {
+            var handle = CONFIG.INSTAGRAM_HANDLE;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(handle).then(function () {
+                  showToast("복사됨 · " + handle);
+                }, function () {
+                  showToast(handle);
+                });
+              } else {
+                var ta = document.createElement("textarea");
+                ta.value = handle;
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast("복사됨 · " + handle);
+              }
+            } catch (err) {
+              showToast(handle);
+            }
+          }
+
+          function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return "";
+            if (bytes < 1024) return bytes + " B";
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+            return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+          }
+
+          function encodePath(path) {
+            var parts = path.split("/");
+            for (var i = 0; i < parts.length; i++) {
+              parts[i] = encodeURIComponent(parts[i]);
+            }
+            return parts.join("/");
+          }
+
+          function isOnGitHubPages() {
+            try {
+              var h = window.location.hostname || "";
+              return h.indexOf(CONFIG.GITHUB_OWNER + ".github.io") !== -1;
+            } catch (err) {
+              return false;
+            }
+          }
+
+          function resolveImageUrl(item) {
+            if (isOnGitHubPages() && item.path) {
+              return "./" + encodePath(item.path);
+            }
+            return item.download_url || ("./" + encodePath(item.path || ""));
+          }
+
+          function getJson(url, onDone) {
+            try {
+              var xhr = new XMLHttpRequest();
+              xhr.open("GET", url, true);
+              xhr.setRequestHeader("Accept", "application/vnd.github.v3+json");
+              xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  try {
+                    onDone(null, JSON.parse(xhr.responseText));
+                  } catch (e) {
+                    onDone(e, null);
+                  }
+                } else {
+                  onDone({ status: xhr.status }, null);
+                }
+              };
+              xhr.onerror = function () {
+                onDone({ status: 0 }, null);
+              };
+              xhr.send();
+            } catch (err) {
+              onDone(err, null);
+            }
+          }
+
+          function getText(url, onDone) {
+            try {
+              var xhr = new XMLHttpRequest();
+              xhr.open("GET", url, true);
+              xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  onDone(null, xhr.responseText);
+                } else {
+                  onDone({ status: xhr.status }, null);
+                }
+              };
+              xhr.onerror = function () {
+                onDone({ status: 0 }, null);
+              };
+              xhr.send();
+            } catch (err) {
+              onDone(err, null);
+            }
+          }
+
+          function apiUrl(subPath) {
+            return (
+              "https://api.github.com/repos/" +
+              CONFIG.GITHUB_OWNER + "/" + CONFIG.GITHUB_REPO +
+              "/contents/" + encodePath(subPath) +
+              "?ref=" + encodeURIComponent(CONFIG.BRANCH)
+            );
+          }
+
+          function loadPhotos() {
+            getJson(apiUrl(CONFIG.PHOTOS_DIR), function (err, items) {
+              if (err || !items || !items.length) {
+                photos = [];
+                folders = [];
+                if (err && err.status === 403) {
+                  photoEmpty.innerHTML =
+                    "잠시 후 다시 시도해 주세요. GitHub API 호출 한도에 도달했습니다." +
+                    '<span class="empty-state-path">' + CONFIG.GITHUB_OWNER + "/" + CONFIG.GITHUB_REPO + "/" + CONFIG.PHOTOS_DIR + "/</span>";
+                }
+                renderFoldersAndPhotos();
+                return;
+              }
+
+              var collectedPhotos = [];
+              var folderNames = [];
+              var dirs = [];
+              var i;
+
+              for (i = 0; i < items.length; i++) {
+                var it = items[i];
+                if (it.type === "file" && IMG_RE.test(it.name)) {
+                  collectedPhotos.push({
+                    name: it.name,
+                    folder: "전체",
+                    size: formatBytes(it.size),
+                    url: resolveImageUrl(it)
+                  });
+                } else if (it.type === "dir") {
+                  dirs.push(it);
+                  folderNames.push(it.name);
+                }
+              }
+
+              folderNames.sort();
+              if (!dirs.length) {
+                photos = collectedPhotos;
+                folders = folderNames;
+                renderFoldersAndPhotos();
+                return;
+              }
+
+              var pending = dirs.length;
+              for (i = 0; i < dirs.length; i++) {
+                (function (dirItem) {
+                  getJson(apiUrl(dirItem.path), function (subErr, subItems) {
+                    if (!subErr && subItems && subItems.length) {
+                      for (var j = 0; j < subItems.length; j++) {
+                        var f = subItems[j];
+                        if (f.type === "file" && IMG_RE.test(f.name)) {
+                          collectedPhotos.push({
+                            name: f.name,
+                            folder: dirItem.name,
+                            size: formatBytes(f.size),
+                            url: resolveImageUrl(f)
+                          });
+                        }
+                      }
+                    }
+                    pending--;
+                    if (pending <= 0) {
+                      collectedPhotos.sort(function (a, b) {
+                        if (a.folder !== b.folder) return a.folder < b.folder ? -1 : 1;
+                        return a.name < b.name ? -1 : 1;
+                      });
+                      photos = collectedPhotos;
+                      folders = folderNames;
+                      renderFoldersAndPhotos();
+                    }
+                  });
+                })(dirs[i]);
+              }
+            });
+          }
+
+          function loadMemos() {
+            getJson(apiUrl(CONFIG.NOTES_DIR), function (err, items) {
+              if (err || !items || !items.length) {
+                memos = [];
+                renderMemos();
+                return;
+              }
+              var list = [];
+              for (var i = 0; i < items.length; i++) {
+                var it = items[i];
+                if (it.type === "file" && TXT_RE.test(it.name)) {
+                  list.push({
+                    name: it.name,
+                    size: formatBytes(it.size),
+                    url: resolveImageUrl(it),
+                    content: null
+                  });
+                }
+              }
+              list.sort(function (a, b) {
+                return a.name < b.name ? -1 : 1;
+              });
+              memos = list;
+              renderMemos();
+              if (memos.length > 0) selectMemo(0);
+            });
+          }
+
+          function selectMemo(idx) {
+            if (!memos.length) return;
+            activeMemoIdx = idx;
+            var m = memos[idx];
+            noteTitle.textContent = m.name;
+            noteMeta.textContent = (m.size ? m.size + " · " : "") + "UTF-8";
+            var rows = memoList.querySelectorAll(".memo-row");
+            for (var i = 0; i < rows.length; i++) {
+              rows[i].className = "memo-row" + (i === idx ? " active" : "");
+            }
+            if (m.content !== null) {
+              noteBody.textContent = m.content;
+              return;
+            }
+            noteBody.textContent = "불러오는 중...";
+            getText(m.url, function (err, txt) {
+              if (err || txt === null) {
+                noteBody.textContent = "파일 내용을 불러오지 못했습니다.";
+              } else {
+                m.content = txt;
+                if (activeMemoIdx === idx) noteBody.textContent = txt;
+              }
+            });
+          }
+
+          function renderMemos() {
+            sideMemoCount.textContent = String(memos.length);
+            if (!memos.length) {
+              memoListWrap.style.display = "none";
+              memoEmpty.style.display = "block";
+              return;
+            }
+            memoListWrap.style.display = "block";
+            memoEmpty.style.display = "none";
+            memoList.innerHTML = "";
+
+            for (var i = 0; i < memos.length; i++) {
+              (function (idx, item) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "memo-row" + (idx === activeMemoIdx ? " active" : "");
+                var nm = document.createElement("span");
+                nm.className = "memo-name";
+                nm.textContent = item.name;
+                var mt = document.createElement("span");
+                mt.className = "memo-meta";
+                mt.textContent = item.size || "TXT";
+                btn.appendChild(nm);
+                btn.appendChild(mt);
+                btn.addEventListener("click", function () {
+                  selectMemo(idx);
+                });
+                memoList.appendChild(btn);
+              })(i, memos[i]);
+            }
+          }
+
+          function countInFolder(folderName) {
+            if (folderName === "ALL") return photos.length;
+            var n = 0;
+            for (var i = 0; i < photos.length; i++) {
+              if (photos[i].folder === folderName) n++;
+            }
+            return n;
+          }
+
+          function renderFoldersAndPhotos() {
+            sidePhotoCount.textContent = String(photos.length);
+
+            // Sidebar Folders
+            sidebarFolders.innerHTML = "";
+            var allList = ["ALL"].concat(folders);
+            for (var i = 0; i < allList.length; i++) {
+              (function (fKey) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sidebar-item" + (activeDrive === "photos" && activeSeries === fKey ? " active" : "");
+                var nameSpan = document.createElement("span");
+                nameSpan.className = "sidebar-item-name";
+                nameSpan.textContent = fKey === "ALL" ? "전체" : fKey;
+                var cntSpan = document.createElement("span");
+                cntSpan.className = "sidebar-count";
+                cntSpan.textContent = String(countInFolder(fKey));
+                btn.appendChild(nameSpan);
+                btn.appendChild(cntSpan);
+                btn.addEventListener("click", function () {
+                  goTo("photos", fKey, true);
+                });
+                sidebarFolders.appendChild(btn);
+              })(allList[i]);
+            }
+
+            // Mobile Pills
+            iosPills.innerHTML = "";
+            for (var j = 0; j < allList.length; j++) {
+              (function (fKey) {
+                var pill = document.createElement("button");
+                pill.type = "button";
+                pill.className = "ios-pill" + (activeSeries === fKey ? " active" : "");
+                pill.textContent = fKey === "ALL" ? "전체" : fKey;
+                pill.addEventListener("click", function () {
+                  goTo("photos", fKey, true);
+                });
+                iosPills.appendChild(pill);
+              })(allList[j]);
+            }
+
+            // Filter Visible Photos
+            visiblePhotos = [];
+            for (var k = 0; k < photos.length; k++) {
+              if (activeSeries === "ALL" || photos[k].folder === activeSeries) {
+                visiblePhotos.push(photos[k]);
+              }
+            }
+
+            photoGrid.innerHTML = "";
+            if (!visiblePhotos.length) {
+              photoGrid.style.display = "none";
+              photoEmpty.style.display = "block";
+            } else {
+              photoEmpty.style.display = "none";
+              photoGrid.style.display = viewMode === "list" ? "block" : "grid";
+              photoGrid.className = "photo-grid" + (viewMode === "list" ? " list-mode" : "");
+
+              for (var pIdx = 0; pIdx < visiblePhotos.length; pIdx++) {
+                (function (idx, item) {
+                  var card = document.createElement("button");
+                  card.type = "button";
+                  card.className = "photo-card";
+
+                  var frame = document.createElement("span");
+                  frame.className = "photo-frame";
+                  var img = document.createElement("img");
+                  img.src = item.url;
+                  img.alt = item.name;
+                  img.loading = "lazy";
+                  frame.appendChild(img);
+
+                  var meta = document.createElement("span");
+                  meta.className = "photo-meta";
+                  var nm = document.createElement("span");
+                  nm.className = "photo-name";
+                  nm.textContent = item.name;
+                  var sb = document.createElement("span");
+                  sb.className = "photo-sub";
+                  sb.textContent = item.folder + (item.size ? " · " + item.size : "");
+                  meta.appendChild(nm);
+                  meta.appendChild(sb);
+
+                  card.appendChild(frame);
+                  card.appendChild(meta);
+                  card.addEventListener("click", function () {
+                    openLb(idx);
+                  });
+                  photoGrid.appendChild(card);
+                })(pIdx, visiblePhotos[pIdx]);
+              }
+            }
+
+            renderChrome();
+          }
+
+          function renderChrome() {
+            var i;
+            for (i = 0; i < driveSideBtns.length; i++) {
+              var b = driveSideBtns[i];
+              var d = b.getAttribute("data-drive");
+              var isOn = (d === "photos") ? (activeDrive === "photos" && activeSeries === "ALL") : (activeDrive === d);
+              b.className = "sidebar-item" + (isOn ? " active" : "");
+            }
+
+            for (i = 0; i < mobileTabs.length; i++) {
+              var mt = mobileTabs[i];
+              mt.className = "ios-tab" + (mt.getAttribute("data-mobile-drive") === activeDrive ? " active" : "");
+            }
+
+            iosPills.className = "ios-pills" + (activeDrive === "photos" ? "" : " hidden");
+            desktopViewToggle.className = "view-toggle" + (activeDrive === "photos" ? "" : " hidden");
+            mobileViewToggle.className = "view-toggle" + (activeDrive === "photos" ? "" : " hidden");
+
+            for (i = 0; i < viewBtns.length; i++) {
+              var vb = viewBtns[i];
+              vb.className = "view-btn" + (vb.getAttribute("data-view") === viewMode ? " active" : "");
+            }
+
+            panels.photos.className = "panel" + (activeDrive === "photos" ? " active" : "");
+            panels.memos.className = "panel" + (activeDrive === "memos" ? " active" : "");
+            panels.info.className = "panel" + (activeDrive === "info" ? " active" : "");
+
+            if (activeDrive === "photos") {
+              if (activeSeries === "ALL") {
+                desktopTitle.textContent = "D:\\ 사진";
+                pathText.textContent = "김산산의 외장하드 ▸ D:\\ 사진";
+                mobileSubtitle.textContent = "D:\\ 사진 · 항목 " + visiblePhotos.length + "개 · 읽기 전용";
+              } else {
+                desktopTitle.textContent = activeSeries;
+                pathText.textContent = "김산산의 외장하드 ▸ D:\\ 사진 ▸ " + activeSeries;
+                mobileSubtitle.textContent = "D:\\ 사진 ▸ " + activeSeries + " · " + visiblePhotos.length + "개";
+              }
+              statusCount.textContent = "항목 " + visiblePhotos.length + "개 · 읽기 전용";
+            } else if (activeDrive === "memos") {
+              desktopTitle.textContent = "E:\\ 메모";
+              pathText.textContent = "김산산의 외장하드 ▸ E:\\ 메모";
+              mobileSubtitle.textContent = "E:\\ 메모 · 항목 " + memos.length + "개 · 읽기 전용";
+              statusCount.textContent = "항목 " + memos.length + "개 · 읽기 전용";
+            } else {
+              desktopTitle.textContent = "F:\\ 정보";
+              pathText.textContent = "김산산의 외장하드 ▸ F:\\ 정보";
+              mobileSubtitle.textContent = "F:\\ 정보 · 항목 1개 · 읽기 전용";
+              statusCount.textContent = "항목 1개 · 읽기 전용";
+            }
+
+            backBtn.disabled = navIdx <= 0;
+            fwdBtn.disabled = navIdx >= navStack.length - 1;
+          }
+
+          function goTo(drive, series, push) {
+            var nextSeries = drive === "photos" ? (series || "ALL") : activeSeries;
+            if (activeDrive === drive && (drive !== "photos" || activeSeries === nextSeries)) return;
+            activeDrive = drive;
+            if (drive === "photos") activeSeries = nextSeries;
+            if (push) {
+              navStack = navStack.slice(0, navIdx + 1);
+              navStack.push({ drive: activeDrive, series: activeSeries });
+              navIdx = navStack.length - 1;
+            }
+            renderFoldersAndPhotos();
+          }
+
+          function openLb(idx) {
+            if (!visiblePhotos.length) return;
+            lbIdx = idx;
+            updateLb();
+            lightbox.className = "lightbox open";
+            lightbox.setAttribute("aria-hidden", "false");
+          }
+
+          function updateLb() {
+            if (!visiblePhotos.length) return;
+            var item = visiblePhotos[lbIdx];
+            lbStage.innerHTML = "";
+            var img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.name;
+            lbStage.appendChild(img);
+            var curStr = (lbIdx + 1 < 10 ? "0" : "") + (lbIdx + 1);
+            var totStr = (visiblePhotos.length < 10 ? "0" : "") + visiblePhotos.length;
+            lbCounter.textContent = curStr + " / " + totStr;
+            lbFilename.textContent = item.name;
+            lbMeta.textContent = item.folder + (item.size ? " · " + item.size : "");
+          }
+
+          function closeLb() {
+            lightbox.className = "lightbox";
+            lightbox.setAttribute("aria-hidden", "true");
+            lbStage.innerHTML = "";
+          }
+
+          var idx;
+          for (idx = 0; idx < driveSideBtns.length; idx++) {
+            (function (el) {
+              el.addEventListener("click", function () {
+                goTo(el.getAttribute("data-drive"), el.getAttribute("data-series") || "ALL", true);
+              });
+            })(driveSideBtns[idx]);
+          }
+
+          for (idx = 0; idx < mobileTabs.length; idx++) {
+            (function (el) {
+              el.addEventListener("click", function () {
+                goTo(el.getAttribute("data-mobile-drive"), activeSeries, true);
+              });
+            })(mobileTabs[idx]);
+          }
+
+          for (idx = 0; idx < viewBtns.length; idx++) {
+            (function (el) {
+              el.addEventListener("click", function () {
+                viewMode = el.getAttribute("data-view");
+                renderFoldersAndPhotos();
+              });
+            })(viewBtns[idx]);
+          }
+
+          for (idx = 0; idx < themeBtns.length; idx++) {
+            (function (el) {
+              el.addEventListener("click", function () {
+                var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                root.setAttribute("data-theme", next);
+                for (var t = 0; t < themeBtns.length; t++) {
+                  themeBtns[t].textContent = next === "light" ? "DARK" : "LIGHT";
+                }
+              });
+            })(themeBtns[idx]);
+          }
+
+          backBtn.addEventListener("click", function () {
+            if (navIdx > 0) {
+              navIdx--;
+              activeDrive = navStack[navIdx].drive;
+              activeSeries = navStack[navIdx].series;
+              renderFoldersAndPhotos();
+            }
+          });
+
+          fwdBtn.addEventListener("click", function () {
+            if (navIdx < navStack.length - 1) {
+              navIdx++;
+              activeDrive = navStack[navIdx].drive;
+              activeSeries = navStack[navIdx].series;
+              renderFoldersAndPhotos();
+            }
+          });
+
+          var igSide = document.getElementById("igSidebarBtn");
+          var igInf = document.getElementById("igInfoBtn");
+          if (igSide) igSide.addEventListener("click", copyHandle);
+          if (igInf) igInf.addEventListener("click", copyHandle);
+
+          lbClose.addEventListener("click", closeLb);
+          lbPrev.addEventListener("click", function () {
+            if (!visiblePhotos.length) return;
+            lbIdx = (lbIdx - 1 + visiblePhotos.length) % visiblePhotos.length;
+            updateLb();
+          });
+          lbNext.addEventListener("click", function () {
+            if (!visiblePhotos.length) return;
+            lbIdx = (lbIdx + 1) % visiblePhotos.length;
+            updateLb();
+          });
+
+          lightbox.addEventListener("click", function (e) {
+            if (e.target === lightbox || e.target === lbStage) closeLb();
+          });
+
+          document.addEventListener("keydown", function (e) {
+            if (lightbox.className.indexOf("open") === -1) return;
+            if (e.key === "Escape") closeLb();
+            if (e.key === "ArrowLeft" && visiblePhotos.length) {
+              lbIdx = (lbIdx - 1 + visiblePhotos.length) % visiblePhotos.length;
+              updateLb();
+            }
+            if (e.key === "ArrowRight" && visiblePhotos.length) {
+              lbIdx = (lbIdx + 1) % visiblePhotos.length;
+              updateLb();
+            }
+          });
+
+          renderFoldersAndPhotos();
+          renderMemos();
+          loadPhotos();
+          loadMemos();
+        } catch (err) {
+          if (window.console && console.error) console.error(err);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
