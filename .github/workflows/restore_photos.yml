@@ -1,0 +1,19 @@
+name: Restore Photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "saneinsane02"
+          git config user.email "saneinsane02@users.noreply.github.com"
+          git checkout e992ed521a54b821eebefbadbcfe4d1794c7a681 -- Photos
+          git rm -f .github/workflows/restore_photos.yml
+          git commit -m "Restore Photos/ directory (96 JPG files)"
+          git push origin main
