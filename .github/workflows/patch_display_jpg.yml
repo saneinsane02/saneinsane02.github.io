@@ -12,40 +12,10 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Patch photos.json, index.html, and auto_photos.yml
+      - name: Patch photos.json and index.html
         run: |
-          cat << 'B64EOF' > /tmp/auto_v2.b64
-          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
-          B64EOF
           python3 - << 'PYEOF'
-          import base64, hashlib, json, re, subprocess, unicodedata, zlib
+          import hashlib, json, re, subprocess, unicodedata
           from pathlib import Path
 
           ORIG_COMMIT = "e992ed521a54b821eebefbadbcfe4d1794c7a681"
@@ -62,7 +32,6 @@ jobs:
                   return f"{b / 1024:.1f} KB"
               return f"{b / (1024 * 1024):.1f} MB"
 
-          # 1. Patch photos.json from e992ed5 original JPG sizes
           raw_tree = subprocess.check_output(
               ["git", "-c", "core.quotepath=false", "ls-tree", "-r", "-l", ORIG_COMMIT, "--", "Photos"],
               text=True,
@@ -104,85 +73,79 @@ jobs:
           photos_path.write_bytes(photos_b)
           print(f"OK photos.json: {len(updated)} items, {len(photos_b)} bytes, sha256={hashlib.sha256(photos_b).hexdigest()}")
 
-          # 2. Patch index.html byte-exact
-          idx_path = Path("index.html")
-          html = idx_path.read_text(encoding="utf-8")
-          replacements = [
-              (
-                  '                <div class="admin-stat-label">총 용량</div>',
-                  '                <div class="admin-stat-label">실제 저장 용량 (WebP)</div>',
-              ),
-              (
-                  """              var f = sp.folder || "전체";
-              var sz = Number(sp.size) || 0;
-              var nm = sp.name || sp.path.split("/").pop();
-              if (f !== "전체" && !folderSet[f]) {
-                folderSet[f] = true;
-                folderNames.push(f);
-              }
-              byteSum += sz;
-              cleanRaw.push({ name: nm, folder: f, size: sz, path: sp.path });
-              list.push({
-                name: nm,
-                folder: f,
-                size: formatBytes(sz),
-                bytes: sz,
-                url: "./" + encodePath(sp.path)
-              });""",
-                  """              var f = sp.folder || "전체";
-              var origBytes = Number(sp.orig_bytes || sp.size) || 0;
-              var webpBytes = Number(sp.webp_bytes || sp.size) || 0;
-              var displaySize = sp.orig_size ? String(sp.orig_size) : formatBytes(origBytes);
-              var nm = sp.name || sp.display_name || sp.path.split("/").pop();
-              if (f !== "전체" && !folderSet[f]) {
-                folderSet[f] = true;
-                folderNames.push(f);
-              }
-              byteSum += webpBytes;
-              cleanRaw.push({
-                name: nm,
-                folder: f,
-                size: origBytes,
-                orig_bytes: origBytes,
-                orig_size: displaySize,
-                webp_bytes: webpBytes,
-                path: sp.path
-              });
-              list.push({
-                name: nm,
-                folder: f,
-                size: displaySize,
-                bytes: origBytes,
-                webp_bytes: webpBytes,
-                url: "./" + encodePath(sp.path)
-              });""",
-              ),
-              (
-                  '            adminStatSize.textContent = totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B";',
-                  '            adminStatSize.textContent = totalPhotoBytes >= 1024 * 1024 ? (totalPhotoBytes / (1024 * 1024)).toFixed(2) + " MB" : (totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B");',
-              ),
-              (
-                  '                    added.push({ name: out.name, folder: folder, size: out.bytes, path: relPath });',
-                  '                    added.push({ name: cur.name, folder: folder, size: cur.size, orig_bytes: cur.size, orig_size: formatBytes(cur.size), webp_bytes: out.bytes, path: relPath });',
-              ),
-          ]
-          for i, (old_s, new_s) in enumerate(replacements):
-              assert old_s in html, f"Replacement {i} not found in index.html!"
-              html = html.replace(old_s, new_s, 1)
+          html = Path("index.html").read_text(encoding="utf-8")
+          assert html.count('총 용량</div>') == 1
+          html = html.replace('총 용량</div>', '실제 저장 용량 (WebP)</div>', 1)
+
+          pat2 = re.compile(
+              r'(?P<i>[ ]*)var f = sp\.folder \|\| "전체";\n'
+              r'[ ]*var sz = Number\(sp\.size\) \|\| 0;\n'
+              r'[ ]*var nm = sp\.name \|\| sp\.path\.split\("/"\)\.pop\(\);\n'
+              r'[ ]*if \(f !== "전체" && !folderSet\[f\]\) \{\n'
+              r'[ ]*folderSet\[f\] = true;\n'
+              r'[ ]*folderNames\.push\(f\);\n'
+              r'[ ]*\}\n'
+              r'[ ]*byteSum \+= sz;\n'
+              r'[ ]*cleanRaw\.push\(\{ name: nm, folder: f, size: sz, path: sp\.path \}\);\n'
+              r'[ ]*list\.push\(\{\n'
+              r'[ ]*name: nm,\n'
+              r'[ ]*folder: f,\n'
+              r'[ ]*size: formatBytes\(sz\),\n'
+              r'[ ]*bytes: sz,\n'
+              r'[ ]*url: "\./" \+ encodePath\(sp\.path\)\n'
+              r'[ ]*\}\);'
+          )
+          def repl2(m):
+              i = m.group('i')
+              i2 = i + '  '
+              return "\n".join([
+                  f'{i}var f = sp.folder || "전체";',
+                  f'{i}var origBytes = Number(sp.orig_bytes || sp.size) || 0;',
+                  f'{i}var webpBytes = Number(sp.webp_bytes || sp.size) || 0;',
+                  f'{i}var displaySize = sp.orig_size ? String(sp.orig_size) : formatBytes(origBytes);',
+                  f'{i}var nm = sp.name || sp.display_name || sp.path.split("/").pop();',
+                  f'{i}if (f !== "전체" && !folderSet[f]) {{',
+                  f'{i2}folderSet[f] = true;',
+                  f'{i2}folderNames.push(f);',
+                  f'{i}}}',
+                  f'{i}byteSum += webpBytes;',
+                  f'{i}cleanRaw.push({{',
+                  f'{i2}name: nm,',
+                  f'{i2}folder: f,',
+                  f'{i2}size: origBytes,',
+                  f'{i2}orig_bytes: origBytes,',
+                  f'{i2}orig_size: displaySize,',
+                  f'{i2}webp_bytes: webpBytes,',
+                  f'{i2}path: sp.path',
+                  f'{i}}});',
+                  f'{i}list.push({{',
+                  f'{i2}name: nm,',
+                  f'{i2}folder: f,',
+                  f'{i2}size: displaySize,',
+                  f'{i2}bytes: origBytes,',
+                  f'{i2}webp_bytes: webpBytes,',
+                  f'{i2}url: "./" + encodePath(sp.path)',
+                  f'{i}}});',
+              ])
+          html, n2 = pat2.subn(repl2, html)
+          assert n2 == 1, f"n2={n2}"
+
+          old3 = 'adminStatSize.textContent = totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B";'
+          new3 = 'adminStatSize.textContent = totalPhotoBytes >= 1024 * 1024 ? (totalPhotoBytes / (1024 * 1024)).toFixed(2) + " MB" : (totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B");'
+          assert html.count(old3) == 1
+          html = html.replace(old3, new3, 1)
+
+          old4 = 'added.push({ name: out.name, folder: folder, size: out.bytes, path: relPath });'
+          new4 = 'added.push({ name: cur.name, folder: folder, size: cur.size, orig_bytes: cur.size, orig_size: formatBytes(cur.size), webp_bytes: out.bytes, path: relPath });'
+          assert html.count(old4) == 1
+          html = html.replace(old4, new4, 1)
+
           idx_b = html.encode("utf-8")
           idx_sha = hashlib.sha256(idx_b).hexdigest()
-          assert idx_sha == "835205ab0ca0b4a76c55bab35ecbfc79419fcc722cb159822b731c362a98a520", f"index.html SHA mismatch: {idx_sha}"
-          assert len(idx_b) == 125829, f"index.html size mismatch: {len(idx_b)}"
-          idx_path.write_bytes(idx_b)
+          assert idx_sha == "835205ab0ca0b4a76c55bab35ecbfc79419fcc722cb159822b731c362a98a520", f"SHA mismatch: {idx_sha}"
+          assert len(idx_b) == 125829, f"Size mismatch: {len(idx_b)}"
+          Path("index.html").write_bytes(idx_b)
           print(f"OK index.html: {len(idx_b)} bytes, sha256={idx_sha}")
-
-          # 3. Update .github/workflows/auto_photos.yml byte-exact
-          raw_b64 = "".join(open("/tmp/auto_v2.b64", "r", encoding="ascii").read().split())
-          ay2_b = zlib.decompress(base64.b64decode(raw_b64))
-          ay2_sha = hashlib.sha256(ay2_b).hexdigest()
-          assert ay2_sha == "d47583256beccbd94a09314d222f0826478b67e2a97bbba20f179b50b2bf6219", f"auto_photos.yml SHA mismatch: {ay2_sha}"
-          Path(".github/workflows/auto_photos.yml").write_bytes(ay2_b)
-          print(f"OK auto_photos.yml: {len(ay2_b)} bytes, sha256={ay2_sha}")
           PYEOF
       - name: Check JS syntax with node
         run: |
