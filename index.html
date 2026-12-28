@@ -1092,6 +1092,407 @@
     .toast.show {
       display: block;
     }
+
+    /* Hidden Admin Trigger — visually identical to plain text */
+    .readonly-trigger {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: inherit;
+    }
+
+    /* Admin Control Center Modal (Retro OS Explorer Style) */
+    .admin-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      background-color: rgba(0, 0, 0, 0.38);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .admin-backdrop.open {
+      display: flex;
+    }
+
+    .admin-window {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--win-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    .admin-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background-color: var(--toolbar-bg);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .admin-titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .admin-conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .admin-conn-dot.on {
+      background-color: #34C759;
+    }
+
+    .admin-close-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-close-btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 14px;
+      background-color: var(--sidebar-bg);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .admin-tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .admin-tab:hover {
+      background-color: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .admin-tab.active {
+      background-color: var(--win-bg);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .admin-body {
+      padding: 14px 16px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .admin-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .admin-pane.active {
+      display: flex;
+    }
+
+    .admin-section {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background-color: var(--surface);
+      padding: 12px 14px;
+    }
+
+    .admin-section-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .admin-stat {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background-color: var(--win-bg);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .admin-stat-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .admin-stat-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .admin-field-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .admin-input,
+    .admin-select,
+    .admin-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--win-bg);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 12.5px;
+    }
+
+    .admin-input.mono,
+    .admin-textarea.mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .admin-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .admin-field-row .admin-input,
+    .admin-field-row .admin-select {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .admin-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--win-bg);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .admin-btn:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .admin-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .admin-btn.primary {
+      background-color: var(--ios-blue);
+      border-color: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .admin-btn.danger {
+      color: #FF3B30;
+      border-color: rgba(255, 59, 48, 0.35);
+    }
+
+    .admin-btn.sm {
+      padding: 4px 9px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .admin-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .admin-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .admin-status-msg {
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .admin-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .admin-preview-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--win-bg);
+    }
+
+    .admin-preview-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .admin-preview-name {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 3px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-secondary);
+    }
+
+    .admin-item-list {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--win-bg);
+    }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .admin-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .admin-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .admin-item-title {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-item-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .admin-footer {
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      background-color: var(--statusbar-bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 520px) {
+      .admin-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .admin-item-row {
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1218,7 +1619,7 @@
           <div class="info-card">
             <div class="info-header">
               <span>읽어보기.info</span>
-              <span>READ ONLY</span>
+              <span id="adminTrigger" class="readonly-trigger">READ ONLY</span>
             </div>
             <div class="info-row">
               <div class="info-key">이름</div>
@@ -1338,6 +1739,158 @@
 
   <div class="toast" id="toast"></div>
 
+
+  <div class="admin-backdrop" id="adminModal" aria-hidden="true" role="dialog" aria-labelledby="adminModalTitle">
+    <div class="admin-window">
+      <div class="admin-titlebar">
+        <span class="admin-titlebar-left" id="adminModalTitle">
+          <span class="admin-conn-dot" id="adminConnDot"></span>
+          <span>H:\ 관리자 모드 · admin.msc</span>
+        </span>
+        <button type="button" class="admin-close-btn" id="adminCloseBtn" aria-label="닫기">×</button>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="media">폴더 / 사진</button>
+        <button type="button" class="admin-tab" data-admin-tab="memos">메모 관리</button>
+        <button type="button" class="admin-tab" data-admin-tab="guestbook">방명록 관리</button>
+        <button type="button" class="admin-tab" data-admin-tab="settings">설정 / 연결</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- TAB 1: FOLDERS & PHOTOS -->
+        <div class="admin-pane active" data-admin-pane="media">
+          <div class="admin-section">
+            <div class="admin-section-title">
+              <span>사이트 현황</span>
+              <a class="admin-btn sm" href="https://github.com/saneinsane02/saneinsane02.github.io/actions" target="_blank" rel="noopener noreferrer">Actions ↗</a>
+            </div>
+            <div class="admin-stats-grid">
+              <div class="admin-stat">
+                <div class="admin-stat-val" id="adminStatFolders">-</div>
+                <div class="admin-stat-label">폴더 수</div>
+              </div>
+              <div class="admin-stat">
+                <div class="admin-stat-val" id="adminStatPhotos">-</div>
+                <div class="admin-stat-label">WebP 사진</div>
+              </div>
+              <div class="admin-stat">
+                <div class="admin-stat-val" id="adminStatSize">-</div>
+                <div class="admin-stat-label">총 용량</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-section">
+            <div class="admin-section-title">새 폴더 추가 (D:\ 사진)</div>
+            <div class="admin-field-row">
+              <input type="text" class="admin-input mono" id="adminNewFolderInput" placeholder="예: 04_도쿄" />
+              <button type="button" class="admin-btn primary" id="adminCreateFolderBtn">폴더 만들기</button>
+            </div>
+            <div class="admin-btn-row" id="adminFolderFallbackRow">
+              <button type="button" class="admin-btn sm" id="adminCopyFolderPathBtn">경로 복사</button>
+              <a class="admin-btn sm" id="adminOpenNewFolderLink" href="https://github.com/saneinsane02/saneinsane02.github.io/tree/main/Photos" target="_blank" rel="noopener noreferrer">GitHub에서 폴더 생성 ↗</a>
+            </div>
+            <div class="admin-status-msg" id="adminFolderStatus"></div>
+          </div>
+
+          <div class="admin-section">
+            <div class="admin-section-title">사진 추가 (JPG / PNG / WebP)</div>
+            <div class="admin-field-row" style="margin-bottom:8px;">
+              <select class="admin-select mono" id="adminUploadFolder"></select>
+            </div>
+            <input type="file" class="admin-input" id="adminPhotoFiles" accept="image/jpeg,image/png,image/webp" multiple />
+            <label class="admin-check">
+              <input type="checkbox" id="adminCompressWebp" checked />
+              <span>브라우저에서 WebP 자동 압축 (최대 2048px · 품질 84 · 위치정보 등 메타데이터 제거)</span>
+            </label>
+            <div class="admin-preview-grid" id="adminPhotoPreview"></div>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn primary" id="adminUploadPhotosBtn">선택 사진 업로드</button>
+              <a class="admin-btn" id="adminOpenUploadLink" href="https://github.com/saneinsane02/saneinsane02.github.io/upload/main/Photos" target="_blank" rel="noopener noreferrer">GitHub 업로더 열기 ↗</a>
+            </div>
+            <p class="admin-note">토큰 미연결 시에도 GitHub 업로더로 원본을 올리면 <code>auto_photos.yml</code>이 WebP 변환과 <code>photos.json</code> 갱신을 자동으로 처리합니다.</p>
+            <div class="admin-status-msg" id="adminUploadStatus"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MEMOS CRUD -->
+        <div class="admin-pane" data-admin-pane="memos">
+          <div class="admin-section">
+            <div class="admin-section-title">
+              <span>메모 목록 (memos.json)</span>
+              <span id="adminMemoCount">0개</span>
+            </div>
+            <div class="admin-item-list" id="adminMemoList"></div>
+          </div>
+
+          <div class="admin-section">
+            <div class="admin-section-title" id="adminMemoFormTitle">새 메모 추가</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <input type="text" class="admin-input" id="adminMemoTitleInput" placeholder="메모 제목 (예: 여행 준비물)" />
+              <textarea class="admin-textarea" id="adminMemoBodyInput" placeholder="메모 내용을 입력하세요..."></textarea>
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn primary" id="adminMemoStageBtn">목록에 추가 / 수정</button>
+              <button type="button" class="admin-btn" id="adminMemoCancelEditBtn" style="display:none;">취소</button>
+            </div>
+          </div>
+
+          <div class="admin-section">
+            <div class="admin-section-title">저장 &amp; 반영</div>
+            <div class="admin-btn-row" style="margin-top:0;">
+              <button type="button" class="admin-btn primary" id="adminMemoCommitBtn">저장 &amp; 반영</button>
+              <button type="button" class="admin-btn" id="adminMemoCopyJsonBtn">JSON 복사</button>
+              <a class="admin-btn" href="https://github.com/saneinsane02/saneinsane02.github.io/edit/main/memos.json" target="_blank" rel="noopener noreferrer">memos.json 편집 ↗</a>
+            </div>
+            <p class="admin-note">GitHub 토큰 연결 시 <code>저장 &amp; 반영</code> 버튼으로 <code>main/memos.json</code>에 즉시 커밋됩니다.</p>
+            <div class="admin-status-msg" id="adminMemoStatus"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GUESTBOOK MODERATION -->
+        <div class="admin-pane" data-admin-pane="guestbook">
+          <div class="admin-section">
+            <div class="admin-section-title">
+              <span>방명록 항목 (F:\ 방명록)</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="admin-btn sm" id="adminGbRefreshBtn">새로고침</button>
+                <a class="admin-btn sm" href="https://docs.google.com/spreadsheets/d/1p2xRqdynlJEl1wED2eeEiJ5JzejM9HdAIee-EOLSnD8/edit?usp=drivesdk&amp;ouid=114991847362802778091" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a>
+              </div>
+            </div>
+            <div class="admin-item-list" id="adminGbList"></div>
+            <p class="admin-note">삭제 버튼은 Apps Script의 <code>delete</code> 액션을 호출합니다. 미지원 응답 시 표시되는 행 번호를 Google Sheet에서 우클릭 → 행 삭제해 주세요.</p>
+            <div class="admin-status-msg" id="adminGbStatus"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SETTINGS & LOCAL TOKEN -->
+        <div class="admin-pane" data-admin-pane="settings">
+          <div class="admin-section">
+            <div class="admin-section-title">
+              <span>GitHub 연결 (브라우저 로컬 전용)</span>
+              <span id="adminTokenState">연결 안 됨</span>
+            </div>
+            <input type="password" class="admin-input mono" id="adminTokenInput" placeholder="GitHub Fine-Grained Token 입력 (저장소: saneinsane02.github.io)" autocomplete="off" />
+            <div class="admin-btn-row">
+              <button type="button" class="admin-btn primary" id="adminTokenSaveBtn">연결 저장</button>
+              <button type="button" class="admin-btn danger" id="adminTokenClearBtn">로그아웃 / 토큰 삭제</button>
+            </div>
+            <p class="admin-note">
+              보안 안내: 이 HTML 파일에는 어떤 비밀번호나 토큰도 저장되어 있지 않습니다. 입력한 토큰은 현재 브라우저의 <code>localStorage</code>에만 보관되며, <code>saneinsane02.github.io</code> 저장소의 <strong>Contents (Read &amp; write)</strong> 권한만 가진 Fine-Grained Token 사용을 권장합니다.
+            </p>
+            <div class="admin-status-msg" id="adminTokenStatus"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-footer">
+        <span id="adminFooterStatus">saneinsane02.github.io</span>
+        <span>ESC로 닫기</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =========================================
        CONFIG — GitHub Pages Repository Settings
@@ -1352,585 +1905,8 @@
       GUESTBOOK_API_URL: "https://script.google.com/macros/s/AKfycbwVKA70jbZZisqCZnxtILzjCH9RDPVddEGiBHVYmK1_LiNFaNyAT8My4xyCRhOgcN8z/exec"
     };
 
-    var STATIC_PHOTOS = [
-  {
-    "name": "DSC_1378.jpg",
-    "folder": "01_와카야마",
-    "size": 5387675,
-    "path": "Photos/01_와카야마/DSC_1378.webp"
-  },
-  {
-    "name": "DSC_1391.jpg",
-    "folder": "01_와카야마",
-    "size": 6024374,
-    "path": "Photos/01_와카야마/DSC_1391.webp"
-  },
-  {
-    "name": "DSC_1392.jpg",
-    "folder": "01_와카야마",
-    "size": 10637690,
-    "path": "Photos/01_와카야마/DSC_1392.webp"
-  },
-  {
-    "name": "DSC_1403.jpg",
-    "folder": "01_와카야마",
-    "size": 5718330,
-    "path": "Photos/01_와카야마/DSC_1403.webp"
-  },
-  {
-    "name": "DSC_1405.jpg",
-    "folder": "01_와카야마",
-    "size": 3868201,
-    "path": "Photos/01_와카야마/DSC_1405.webp"
-  },
-  {
-    "name": "DSC_1408.jpg",
-    "folder": "01_와카야마",
-    "size": 7779196,
-    "path": "Photos/01_와카야마/DSC_1408.webp"
-  },
-  {
-    "name": "DSC_1425.jpg",
-    "folder": "01_와카야마",
-    "size": 5000802,
-    "path": "Photos/01_와카야마/DSC_1425.webp"
-  },
-  {
-    "name": "DSC_1442.jpg",
-    "folder": "01_와카야마",
-    "size": 16125530,
-    "path": "Photos/01_와카야마/DSC_1442.webp"
-  },
-  {
-    "name": "DSC_1452.jpg",
-    "folder": "01_와카야마",
-    "size": 13175481,
-    "path": "Photos/01_와카야마/DSC_1452.webp"
-  },
-  {
-    "name": "DSC_1468.jpg",
-    "folder": "01_와카야마",
-    "size": 14846998,
-    "path": "Photos/01_와카야마/DSC_1468.webp"
-  },
-  {
-    "name": "DSC_1473.jpg",
-    "folder": "01_와카야마",
-    "size": 9270069,
-    "path": "Photos/01_와카야마/DSC_1473.webp"
-  },
-  {
-    "name": "DSC_1478.jpg",
-    "folder": "01_와카야마",
-    "size": 9522866,
-    "path": "Photos/01_와카야마/DSC_1478.webp"
-  },
-  {
-    "name": "DSC_1479.jpg",
-    "folder": "01_와카야마",
-    "size": 11290718,
-    "path": "Photos/01_와카야마/DSC_1479.webp"
-  },
-  {
-    "name": "DSC_1482.jpg",
-    "folder": "01_와카야마",
-    "size": 9989429,
-    "path": "Photos/01_와카야마/DSC_1482.webp"
-  },
-  {
-    "name": "DSC_1484.jpg",
-    "folder": "01_와카야마",
-    "size": 16019405,
-    "path": "Photos/01_와카야마/DSC_1484.webp"
-  },
-  {
-    "name": "DSC_1486.jpg",
-    "folder": "01_와카야마",
-    "size": 14987590,
-    "path": "Photos/01_와카야마/DSC_1486.webp"
-  },
-  {
-    "name": "DSC_1500.jpg",
-    "folder": "01_와카야마",
-    "size": 18117864,
-    "path": "Photos/01_와카야마/DSC_1500.webp"
-  },
-  {
-    "name": "DSC_1502.jpg",
-    "folder": "01_와카야마",
-    "size": 9501569,
-    "path": "Photos/01_와카야마/DSC_1502.webp"
-  },
-  {
-    "name": "DSC_1512.jpg",
-    "folder": "01_와카야마",
-    "size": 14966841,
-    "path": "Photos/01_와카야마/DSC_1512.webp"
-  },
-  {
-    "name": "DSC_1513.jpg",
-    "folder": "01_와카야마",
-    "size": 14619629,
-    "path": "Photos/01_와카야마/DSC_1513.webp"
-  },
-  {
-    "name": "DSC_1529.jpg",
-    "folder": "01_와카야마",
-    "size": 15149584,
-    "path": "Photos/01_와카야마/DSC_1529.webp"
-  },
-  {
-    "name": "DSC_1543.jpg",
-    "folder": "01_와카야마",
-    "size": 10047294,
-    "path": "Photos/01_와카야마/DSC_1543.webp"
-  },
-  {
-    "name": "DSC_1544.jpg",
-    "folder": "01_와카야마",
-    "size": 12123699,
-    "path": "Photos/01_와카야마/DSC_1544.webp"
-  },
-  {
-    "name": "DSC_1547.jpg",
-    "folder": "01_와카야마",
-    "size": 8934760,
-    "path": "Photos/01_와카야마/DSC_1547.webp"
-  },
-  {
-    "name": "DSC_1555.jpg",
-    "folder": "01_와카야마",
-    "size": 11308118,
-    "path": "Photos/01_와카야마/DSC_1555.webp"
-  },
-  {
-    "name": "DSC_1567.jpg",
-    "folder": "01_와카야마",
-    "size": 17941702,
-    "path": "Photos/01_와카야마/DSC_1567.webp"
-  },
-  {
-    "name": "DSC_1582.jpg",
-    "folder": "01_와카야마",
-    "size": 14138410,
-    "path": "Photos/01_와카야마/DSC_1582.webp"
-  },
-  {
-    "name": "DSC_1587.jpg",
-    "folder": "01_와카야마",
-    "size": 10058542,
-    "path": "Photos/01_와카야마/DSC_1587.webp"
-  },
-  {
-    "name": "DSC_1604.jpg",
-    "folder": "01_와카야마",
-    "size": 15394449,
-    "path": "Photos/01_와카야마/DSC_1604.webp"
-  },
-  {
-    "name": "DSC_1615.jpg",
-    "folder": "01_와카야마",
-    "size": 20077732,
-    "path": "Photos/01_와카야마/DSC_1615.webp"
-  },
-  {
-    "name": "DSC_0482.jpg",
-    "folder": "02_오사카",
-    "size": 9821082,
-    "path": "Photos/02_오사카/DSC_0482.webp"
-  },
-  {
-    "name": "DSC_0736.jpg",
-    "folder": "02_오사카",
-    "size": 2625173,
-    "path": "Photos/02_오사카/DSC_0736.webp"
-  },
-  {
-    "name": "DSC_0747.jpg",
-    "folder": "02_오사카",
-    "size": 9868329,
-    "path": "Photos/02_오사카/DSC_0747.webp"
-  },
-  {
-    "name": "DSC_0767.jpg",
-    "folder": "02_오사카",
-    "size": 905998,
-    "path": "Photos/02_오사카/DSC_0767.webp"
-  },
-  {
-    "name": "DSC_0769.jpg",
-    "folder": "02_오사카",
-    "size": 2641220,
-    "path": "Photos/02_오사카/DSC_0769.webp"
-  },
-  {
-    "name": "DSC_0774.jpg",
-    "folder": "02_오사카",
-    "size": 10906497,
-    "path": "Photos/02_오사카/DSC_0774.webp"
-  },
-  {
-    "name": "DSC_0803.jpg",
-    "folder": "02_오사카",
-    "size": 22649274,
-    "path": "Photos/02_오사카/DSC_0803.webp"
-  },
-  {
-    "name": "DSC_0837.jpg",
-    "folder": "02_오사카",
-    "size": 19817157,
-    "path": "Photos/02_오사카/DSC_0837.webp"
-  },
-  {
-    "name": "DSC_0844.jpg",
-    "folder": "02_오사카",
-    "size": 9694513,
-    "path": "Photos/02_오사카/DSC_0844.webp"
-  },
-  {
-    "name": "DSC_0851.jpg",
-    "folder": "02_오사카",
-    "size": 10705064,
-    "path": "Photos/02_오사카/DSC_0851.webp"
-  },
-  {
-    "name": "DSC_0858.jpg",
-    "folder": "02_오사카",
-    "size": 14176049,
-    "path": "Photos/02_오사카/DSC_0858.webp"
-  },
-  {
-    "name": "DSC_0861.jpg",
-    "folder": "02_오사카",
-    "size": 13139040,
-    "path": "Photos/02_오사카/DSC_0861.webp"
-  },
-  {
-    "name": "DSC_0870.jpg",
-    "folder": "02_오사카",
-    "size": 8009447,
-    "path": "Photos/02_오사카/DSC_0870.webp"
-  },
-  {
-    "name": "DSC_0880.jpg",
-    "folder": "02_오사카",
-    "size": 9791755,
-    "path": "Photos/02_오사카/DSC_0880.webp"
-  },
-  {
-    "name": "DSC_0893.jpg",
-    "folder": "02_오사카",
-    "size": 9642111,
-    "path": "Photos/02_오사카/DSC_0893.webp"
-  },
-  {
-    "name": "DSC_0897.jpg",
-    "folder": "02_오사카",
-    "size": 12286916,
-    "path": "Photos/02_오사카/DSC_0897.webp"
-  },
-  {
-    "name": "DSC_1004.jpg",
-    "folder": "02_오사카",
-    "size": 10868426,
-    "path": "Photos/02_오사카/DSC_1004.webp"
-  },
-  {
-    "name": "DSC_1011.jpg",
-    "folder": "02_오사카",
-    "size": 14428298,
-    "path": "Photos/02_오사카/DSC_1011.webp"
-  },
-  {
-    "name": "DSC_1039.jpg",
-    "folder": "02_오사카",
-    "size": 13201430,
-    "path": "Photos/02_오사카/DSC_1039.webp"
-  },
-  {
-    "name": "DSC_1041.jpg",
-    "folder": "02_오사카",
-    "size": 13721230,
-    "path": "Photos/02_오사카/DSC_1041.webp"
-  },
-  {
-    "name": "DSC_1044.jpg",
-    "folder": "02_오사카",
-    "size": 20159226,
-    "path": "Photos/02_오사카/DSC_1044.webp"
-  },
-  {
-    "name": "DSC_1045.jpg",
-    "folder": "02_오사카",
-    "size": 11371462,
-    "path": "Photos/02_오사카/DSC_1045.webp"
-  },
-  {
-    "name": "DSC_1047.jpg",
-    "folder": "02_오사카",
-    "size": 9478948,
-    "path": "Photos/02_오사카/DSC_1047.webp"
-  },
-  {
-    "name": "DSC_1076.jpg",
-    "folder": "02_오사카",
-    "size": 20443561,
-    "path": "Photos/02_오사카/DSC_1076.webp"
-  },
-  {
-    "name": "DSC_1077.jpg",
-    "folder": "02_오사카",
-    "size": 16949430,
-    "path": "Photos/02_오사카/DSC_1077.webp"
-  },
-  {
-    "name": "DSC_1078.jpg",
-    "folder": "02_오사카",
-    "size": 20800276,
-    "path": "Photos/02_오사카/DSC_1078.webp"
-  },
-  {
-    "name": "DSC_1079.jpg",
-    "folder": "02_오사카",
-    "size": 17705504,
-    "path": "Photos/02_오사카/DSC_1079.webp"
-  },
-  {
-    "name": "DSC_1082.jpg",
-    "folder": "02_오사카",
-    "size": 13877755,
-    "path": "Photos/02_오사카/DSC_1082.webp"
-  },
-  {
-    "name": "DSC_1085.jpg",
-    "folder": "02_오사카",
-    "size": 13000076,
-    "path": "Photos/02_오사카/DSC_1085.webp"
-  },
-  {
-    "name": "DSC_1089.jpg",
-    "folder": "02_오사카",
-    "size": 13586958,
-    "path": "Photos/02_오사카/DSC_1089.webp"
-  },
-  {
-    "name": "DSC_1092.jpg",
-    "folder": "02_오사카",
-    "size": 13480039,
-    "path": "Photos/02_오사카/DSC_1092.webp"
-  },
-  {
-    "name": "DSC_1100.jpg",
-    "folder": "02_오사카",
-    "size": 18342536,
-    "path": "Photos/02_오사카/DSC_1100.webp"
-  },
-  {
-    "name": "DSC_1106.jpg",
-    "folder": "02_오사카",
-    "size": 14454631,
-    "path": "Photos/02_오사카/DSC_1106.webp"
-  },
-  {
-    "name": "DSC_1116.jpg",
-    "folder": "02_오사카",
-    "size": 11532385,
-    "path": "Photos/02_오사카/DSC_1116.webp"
-  },
-  {
-    "name": "DSC_1228.jpg",
-    "folder": "02_오사카",
-    "size": 14460093,
-    "path": "Photos/02_오사카/DSC_1228.webp"
-  },
-  {
-    "name": "DSC_1234.jpg",
-    "folder": "02_오사카",
-    "size": 10565891,
-    "path": "Photos/02_오사카/DSC_1234.webp"
-  },
-  {
-    "name": "DSC_1239.jpg",
-    "folder": "02_오사카",
-    "size": 8061724,
-    "path": "Photos/02_오사카/DSC_1239.webp"
-  },
-  {
-    "name": "DSC_1241.jpg",
-    "folder": "02_오사카",
-    "size": 10356358,
-    "path": "Photos/02_오사카/DSC_1241.webp"
-  },
-  {
-    "name": "DSC_1253.jpg",
-    "folder": "02_오사카",
-    "size": 9732562,
-    "path": "Photos/02_오사카/DSC_1253.webp"
-  },
-  {
-    "name": "DSC_1255.jpg",
-    "folder": "02_오사카",
-    "size": 11949219,
-    "path": "Photos/02_오사카/DSC_1255.webp"
-  },
-  {
-    "name": "DSC_1258.jpg",
-    "folder": "02_오사카",
-    "size": 11103062,
-    "path": "Photos/02_오사카/DSC_1258.webp"
-  },
-  {
-    "name": "DSC_1262.jpg",
-    "folder": "02_오사카",
-    "size": 8968010,
-    "path": "Photos/02_오사카/DSC_1262.webp"
-  },
-  {
-    "name": "DSC_1263.jpg",
-    "folder": "02_오사카",
-    "size": 11856437,
-    "path": "Photos/02_오사카/DSC_1263.webp"
-  },
-  {
-    "name": "DSC_1280.jpg",
-    "folder": "02_오사카",
-    "size": 13502444,
-    "path": "Photos/02_오사카/DSC_1280.webp"
-  },
-  {
-    "name": "DSC_1283.jpg",
-    "folder": "02_오사카",
-    "size": 5592329,
-    "path": "Photos/02_오사카/DSC_1283.webp"
-  },
-  {
-    "name": "DSC_1332.jpg",
-    "folder": "02_오사카",
-    "size": 4944219,
-    "path": "Photos/02_오사카/DSC_1332.webp"
-  },
-  {
-    "name": "DSC_1360.jpg",
-    "folder": "02_오사카",
-    "size": 5038522,
-    "path": "Photos/02_오사카/DSC_1360.webp"
-  },
-  {
-    "name": "DSC_1700.jpg",
-    "folder": "02_오사카",
-    "size": 17325459,
-    "path": "Photos/02_오사카/DSC_1700.webp"
-  },
-  {
-    "name": "DSC_1750.jpg",
-    "folder": "03_나라",
-    "size": 15043734,
-    "path": "Photos/03_나라/DSC_1750.webp"
-  },
-  {
-    "name": "DSC_1816.jpg",
-    "folder": "03_나라",
-    "size": 12109691,
-    "path": "Photos/03_나라/DSC_1816.webp"
-  },
-  {
-    "name": "DSC_1860.jpg",
-    "folder": "03_나라",
-    "size": 12052921,
-    "path": "Photos/03_나라/DSC_1860.webp"
-  },
-  {
-    "name": "DSC_1865.jpg",
-    "folder": "03_나라",
-    "size": 14561281,
-    "path": "Photos/03_나라/DSC_1865.webp"
-  },
-  {
-    "name": "DSC_1869.jpg",
-    "folder": "03_나라",
-    "size": 13354967,
-    "path": "Photos/03_나라/DSC_1869.webp"
-  },
-  {
-    "name": "DSC_1892.jpg",
-    "folder": "03_나라",
-    "size": 11621488,
-    "path": "Photos/03_나라/DSC_1892.webp"
-  },
-  {
-    "name": "DSC_1894.jpg",
-    "folder": "03_나라",
-    "size": 11824371,
-    "path": "Photos/03_나라/DSC_1894.webp"
-  },
-  {
-    "name": "DSC_1895.jpg",
-    "folder": "03_나라",
-    "size": 11817013,
-    "path": "Photos/03_나라/DSC_1895.webp"
-  },
-  {
-    "name": "DSC_1944.jpg",
-    "folder": "03_나라",
-    "size": 10501470,
-    "path": "Photos/03_나라/DSC_1944.webp"
-  },
-  {
-    "name": "DSC_1955.jpg",
-    "folder": "03_나라",
-    "size": 12090145,
-    "path": "Photos/03_나라/DSC_1955.webp"
-  },
-  {
-    "name": "DSC_1978.jpg",
-    "folder": "03_나라",
-    "size": 12096616,
-    "path": "Photos/03_나라/DSC_1978.webp"
-  },
-  {
-    "name": "DSC_1992.jpg",
-    "folder": "03_나라",
-    "size": 13258977,
-    "path": "Photos/03_나라/DSC_1992.webp"
-  },
-  {
-    "name": "DSC_2007.jpg",
-    "folder": "03_나라",
-    "size": 22223227,
-    "path": "Photos/03_나라/DSC_2007.webp"
-  },
-  {
-    "name": "DSC_2058.jpg",
-    "folder": "03_나라",
-    "size": 8575770,
-    "path": "Photos/03_나라/DSC_2058.webp"
-  },
-  {
-    "name": "DSC_2068.jpg",
-    "folder": "03_나라",
-    "size": 9693714,
-    "path": "Photos/03_나라/DSC_2068.webp"
-  },
-  {
-    "name": "DSC_2070.jpg",
-    "folder": "03_나라",
-    "size": 8987417,
-    "path": "Photos/03_나라/DSC_2070.webp"
-  },
-  {
-    "name": "DSC_2073.jpg",
-    "folder": "03_나라",
-    "size": 9409454,
-    "path": "Photos/03_나라/DSC_2073.webp"
-  },
-  {
-    "name": "DSC_2074.jpg",
-    "folder": "03_나라",
-    "size": 9667642,
-    "path": "Photos/03_나라/DSC_2074.webp"
-  }
-];
-
+    var PHOTOS_JSON_URL = "./photos.json";
+    var MEMOS_JSON_URL = "./memos.json";
 
     (function () {
       "use strict";
@@ -2134,27 +2110,134 @@
             );
           }
 
-          function initStaticPhotos() {
+          var rawPhotoEntries = [];
+          var rawMemoEntries = [];
+          var extraFolders = [];
+          var totalPhotoBytes = 0;
+          var adminEditingMemoIdx = -1;
+          var GH_TOKEN_KEY = "ks_gh_token_v1";
+
+          function naturalCompare(a, b) {
+            return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+          }
+
+          function applyPhotoCatalog(rawList) {
+            var cleanRaw = [];
             var list = [];
             var folderSet = {};
             var folderNames = [];
-            for (var i = 0; i < STATIC_PHOTOS.length; i++) {
-              var sp = STATIC_PHOTOS[i];
+            var byteSum = 0;
+
+            for (var i = 0; i < rawList.length; i++) {
+              var sp = rawList[i];
+              if (!sp || !sp.path) continue;
               var f = sp.folder || "전체";
+              var sz = Number(sp.size) || 0;
+              var nm = sp.name || sp.path.split("/").pop();
               if (f !== "전체" && !folderSet[f]) {
                 folderSet[f] = true;
                 folderNames.push(f);
               }
+              byteSum += sz;
+              cleanRaw.push({ name: nm, folder: f, size: sz, path: sp.path });
               list.push({
-                name: sp.name,
+                name: nm,
                 folder: f,
-                size: formatBytes(sp.size),
+                size: formatBytes(sz),
+                bytes: sz,
                 url: "./" + encodePath(sp.path)
               });
             }
-            folderNames.sort();
+
+            for (var eIdx = 0; eIdx < extraFolders.length; eIdx++) {
+              var ef = extraFolders[eIdx];
+              if (ef && !folderSet[ef]) {
+                folderSet[ef] = true;
+                folderNames.push(ef);
+              }
+            }
+
+            folderNames.sort(naturalCompare);
+            cleanRaw.sort(function (a, b) {
+              var fc = naturalCompare(a.folder, b.folder);
+              return fc !== 0 ? fc : naturalCompare(a.name, b.name);
+            });
+            list.sort(function (a, b) {
+              var fc = naturalCompare(a.folder, b.folder);
+              return fc !== 0 ? fc : naturalCompare(a.name, b.name);
+            });
+
+            rawPhotoEntries = cleanRaw;
             photos = list;
             folders = folderNames;
+            totalPhotoBytes = byteSum;
+            updateAdminStats();
+            syncAdminFolderSelects();
+          }
+
+          function loadPhotosFromJson() {
+            var cacheBustUrl = PHOTOS_JSON_URL + "?v=" + Date.now();
+            getJson(cacheBustUrl, function (err, data) {
+              if (err || !data || !Array.isArray(data)) {
+                rawPhotoEntries = [];
+                photos = [];
+                folders = [];
+                totalPhotoBytes = 0;
+                photoEmpty.innerHTML =
+                  "사진 목록(photos.json)을 불러오지 못했습니다. 잠시 후 새로고침해 주세요." +
+                  '<span class="empty-state-path">다른 드라이브(E:\\ 메모 · F:\\ 방명록 · G:\\ 정보)는 정상적으로 이용할 수 있습니다.</span>';
+                updateAdminStats();
+                syncAdminFolderSelects();
+                renderFoldersAndPhotos();
+                return;
+              }
+              applyPhotoCatalog(data);
+              renderFoldersAndPhotos();
+            });
+          }
+
+          function applyMemoCatalog(data) {
+            var list = [];
+            var raw = [];
+            for (var i = 0; i < data.length; i++) {
+              var m = data[i];
+              if (!m) continue;
+              var title = String(m.title || m.name || ("메모 " + (i + 1)));
+              var body = String(m.content != null ? m.content : (m.body || ""));
+              var updated = String(m.updated || m.date || "");
+              raw.push({
+                id: m.id || ("memo-" + (i + 1)),
+                title: title,
+                content: body,
+                updated: updated
+              });
+              list.push({
+                name: title,
+                size: updated || (body.length + "자"),
+                url: null,
+                content: body
+              });
+            }
+            rawMemoEntries = raw;
+            memos = list;
+            if (activeMemoIdx >= memos.length) activeMemoIdx = 0;
+            renderMemos();
+            if (memos.length > 0) selectMemo(activeMemoIdx);
+            renderAdminMemos();
+          }
+
+          function loadMemosFromJson() {
+            var cacheBustUrl = MEMOS_JSON_URL + "?v=" + Date.now();
+            getJson(cacheBustUrl, function (err, data) {
+              if (err || !data || !Array.isArray(data)) {
+                rawMemoEntries = [];
+                memos = [];
+                renderMemos();
+                renderAdminMemos();
+                return;
+              }
+              applyMemoCatalog(data);
+            });
           }
 
           function loadMemosSilent() {
@@ -2833,11 +2916,631 @@
             gbForm.addEventListener("submit", submitGuestbook);
           }
 
-          initStaticPhotos();
+          var adminTrigger = document.getElementById("adminTrigger");
+          var adminModal = document.getElementById("adminModal");
+          var adminCloseBtn = document.getElementById("adminCloseBtn");
+          var adminConnDot = document.getElementById("adminConnDot");
+          var adminTabBtns = document.querySelectorAll("[data-admin-tab]");
+          var adminPanes = document.querySelectorAll("[data-admin-pane]");
+          var adminStatFolders = document.getElementById("adminStatFolders");
+          var adminStatPhotos = document.getElementById("adminStatPhotos");
+          var adminStatSize = document.getElementById("adminStatSize");
+          var adminNewFolderInput = document.getElementById("adminNewFolderInput");
+          var adminCreateFolderBtn = document.getElementById("adminCreateFolderBtn");
+          var adminCopyFolderPathBtn = document.getElementById("adminCopyFolderPathBtn");
+          var adminOpenNewFolderLink = document.getElementById("adminOpenNewFolderLink");
+          var adminFolderStatus = document.getElementById("adminFolderStatus");
+          var adminUploadFolder = document.getElementById("adminUploadFolder");
+          var adminPhotoFiles = document.getElementById("adminPhotoFiles");
+          var adminCompressWebp = document.getElementById("adminCompressWebp");
+          var adminPhotoPreview = document.getElementById("adminPhotoPreview");
+          var adminUploadPhotosBtn = document.getElementById("adminUploadPhotosBtn");
+          var adminOpenUploadLink = document.getElementById("adminOpenUploadLink");
+          var adminUploadStatus = document.getElementById("adminUploadStatus");
+          var adminMemoCount = document.getElementById("adminMemoCount");
+          var adminMemoList = document.getElementById("adminMemoList");
+          var adminMemoFormTitle = document.getElementById("adminMemoFormTitle");
+          var adminMemoTitleInput = document.getElementById("adminMemoTitleInput");
+          var adminMemoBodyInput = document.getElementById("adminMemoBodyInput");
+          var adminMemoStageBtn = document.getElementById("adminMemoStageBtn");
+          var adminMemoCancelEditBtn = document.getElementById("adminMemoCancelEditBtn");
+          var adminMemoCommitBtn = document.getElementById("adminMemoCommitBtn");
+          var adminMemoCopyJsonBtn = document.getElementById("adminMemoCopyJsonBtn");
+          var adminMemoStatus = document.getElementById("adminMemoStatus");
+          var adminGbRefreshBtn = document.getElementById("adminGbRefreshBtn");
+          var adminGbList = document.getElementById("adminGbList");
+          var adminGbStatus = document.getElementById("adminGbStatus");
+          var adminTokenState = document.getElementById("adminTokenState");
+          var adminTokenInput = document.getElementById("adminTokenInput");
+          var adminTokenSaveBtn = document.getElementById("adminTokenSaveBtn");
+          var adminTokenClearBtn = document.getElementById("adminTokenClearBtn");
+          var adminTokenStatus = document.getElementById("adminTokenStatus");
+          var adminFooterStatus = document.getElementById("adminFooterStatus");
+
+          var adminTapCount = 0;
+          var adminTapTimer = null;
+
+          function getGhToken() {
+            try { return (localStorage.getItem(GH_TOKEN_KEY) || "").replace(/^\s+|\s+$/g, ""); } catch (e) { return ""; }
+          }
+
+          function setGhToken(val) {
+            try {
+              if (val) localStorage.setItem(GH_TOKEN_KEY, val);
+              else localStorage.removeItem(GH_TOKEN_KEY);
+            } catch (e) {}
+            updateAdminConnectionUI();
+          }
+
+          function updateAdminConnectionUI() {
+            var hasTok = !!getGhToken();
+            if (adminConnDot) adminConnDot.className = "admin-conn-dot" + (hasTok ? " on" : "");
+            if (adminTokenState) adminTokenState.textContent = hasTok ? "GitHub 연결됨 (로컬)" : "연결 안 됨";
+            if (adminFooterStatus) adminFooterStatus.textContent = hasTok ? "GitHub API 직접 반영 모드" : "로컬 미리보기 / GitHub 바로가기 모드";
+          }
+
+          function updateAdminStats() {
+            if (!adminStatFolders || !adminStatPhotos || !adminStatSize) return;
+            adminStatFolders.textContent = String(folders.length);
+            adminStatPhotos.textContent = String(photos.length);
+            adminStatSize.textContent = totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B";
+          }
+
+          function syncAdminFolderSelects() {
+            if (!adminUploadFolder) return;
+            var prev = adminUploadFolder.value;
+            adminUploadFolder.innerHTML = "";
+            var allF = folders.slice();
+            for (var i = 0; i < extraFolders.length; i++) {
+              if (allF.indexOf(extraFolders[i]) === -1) allF.push(extraFolders[i]);
+            }
+            allF.sort(naturalCompare);
+            if (!allF.length) allF = ["01_와카야마"];
+            for (var j = 0; j < allF.length; j++) {
+              var opt = document.createElement("option");
+              opt.value = allF[j];
+              opt.textContent = "Photos/" + allF[j];
+              adminUploadFolder.appendChild(opt);
+            }
+            if (prev && allF.indexOf(prev) !== -1) adminUploadFolder.value = prev;
+            updateUploadFallbackLink();
+          }
+
+          function updateUploadFallbackLink() {
+            if (!adminOpenUploadLink || !adminUploadFolder) return;
+            var f = adminUploadFolder.value || "";
+            adminOpenUploadLink.href = "https://github.com/saneinsane02/saneinsane02.github.io/upload/main/Photos" + (f ? "/" + encodeURIComponent(f) : "");
+          }
+
+          function updateNewFolderFallbackLink() {
+            if (!adminOpenNewFolderLink || !adminNewFolderInput) return;
+            var fn = (adminNewFolderInput.value || "").replace(/^\s+|\s+$/g, "").replace(/[\/]+/g, "");
+            if (fn) {
+              adminOpenNewFolderLink.href = "https://github.com/saneinsane02/saneinsane02.github.io/new/main?filename=" + encodeURIComponent("Photos/" + fn + "/.keep");
+            } else {
+              adminOpenNewFolderLink.href = "https://github.com/saneinsane02/saneinsane02.github.io/tree/main/Photos";
+            }
+          }
+
+          function switchAdminTab(tabKey) {
+            var i;
+            for (i = 0; i < adminTabBtns.length; i++) {
+              var b = adminTabBtns[i];
+              b.className = "admin-tab" + (b.getAttribute("data-admin-tab") === tabKey ? " active" : "");
+            }
+            for (i = 0; i < adminPanes.length; i++) {
+              var p = adminPanes[i];
+              p.className = "admin-pane" + (p.getAttribute("data-admin-pane") === tabKey ? " active" : "");
+            }
+            if (tabKey === "guestbook") {
+              if (!gbLoaded) loadGuestbook();
+              renderAdminGuestbook();
+            }
+          }
+
+          function openAdminModal() {
+            if (!adminModal) return;
+            updateAdminConnectionUI();
+            updateAdminStats();
+            syncAdminFolderSelects();
+            renderAdminMemos();
+            renderAdminGuestbook();
+            adminModal.className = "admin-backdrop open";
+            adminModal.setAttribute("aria-hidden", "false");
+          }
+
+          function closeAdminModal() {
+            if (!adminModal) return;
+            adminModal.className = "admin-backdrop";
+            adminModal.setAttribute("aria-hidden", "true");
+          }
+
+          function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+          }
+
+          function ghApiRequest(method, repoPath, bodyObj, cb) {
+            var tok = getGhToken();
+            if (!tok) return cb(new Error("GitHub 토큰이 연결되지 않았습니다."));
+            var url = "https://api.github.com/repos/" + CONFIG.GITHUB_OWNER + "/" + CONFIG.GITHUB_REPO + "/contents/" + encodePath(repoPath) + (method === "GET" ? "?ref=" + encodeURIComponent(CONFIG.BRANCH) + "&t=" + Date.now() : "");
+            fetch(url, {
+              method: method,
+              headers: {
+                "Authorization": "Bearer " + tok,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+              },
+              body: bodyObj ? JSON.stringify(bodyObj) : undefined
+            }).then(function (resp) {
+              return resp.json().catch(function () { return {}; }).then(function (json) {
+                if (!resp.ok) return cb(new Error((json && json.message) ? json.message : ("HTTP " + resp.status)));
+                cb(null, json);
+              });
+            }).catch(function (err) {
+              cb(err);
+            });
+          }
+
+          function ghPutContent(repoPath, base64Content, message, cb) {
+            ghApiRequest("GET", repoPath, null, function (getErr, existing) {
+              var payload = {
+                message: message,
+                content: base64Content,
+                branch: CONFIG.BRANCH
+              };
+              if (!getErr && existing && existing.sha) payload.sha = existing.sha;
+              ghApiRequest("PUT", repoPath, payload, cb);
+            });
+          }
+
+          function compressImageToWebp(file, doCompress, cb) {
+            var baseName = file.name.replace(/\.[^.]+$/, "");
+            if (!doCompress || file.type === "image/webp") {
+              var fr = new FileReader();
+              fr.onload = function () {
+                var dataUrl = String(fr.result || "");
+                var b64 = dataUrl.split(",")[1] || "";
+                cb(null, { name: doCompress ? (baseName + ".webp") : file.name, base64: b64, bytes: file.size });
+              };
+              fr.onerror = function () { cb(new Error("파일 읽기 실패")); };
+              fr.readAsDataURL(file);
+              return;
+            }
+            var img = new Image();
+            var objUrl = URL.createObjectURL(file);
+            img.onload = function () {
+              URL.revokeObjectURL(objUrl);
+              var w = img.naturalWidth || img.width;
+              var h = img.naturalHeight || img.height;
+              var maxEdge = 2048;
+              if (Math.max(w, h) > maxEdge) {
+                var scale = maxEdge / Math.max(w, h);
+                w = Math.max(1, Math.round(w * scale));
+                h = Math.max(1, Math.round(h * scale));
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              canvas.toBlob(function (blob) {
+                if (!blob) return cb(new Error("WebP 변환 실패"));
+                var r2 = new FileReader();
+                r2.onload = function () {
+                  var b64 = String(r2.result || "").split(",")[1] || "";
+                  cb(null, { name: baseName + ".webp", base64: b64, bytes: blob.size });
+                };
+                r2.readAsDataURL(blob);
+              }, "image/webp", 0.84);
+            };
+            img.onerror = function () {
+              URL.revokeObjectURL(objUrl);
+              cb(new Error("이미지 디코딩 실패"));
+            };
+            img.src = objUrl;
+          }
+
+          function renderAdminMemos() {
+            if (!adminMemoList || !adminMemoCount) return;
+            adminMemoCount.textContent = rawMemoEntries.length + "개";
+            adminMemoList.innerHTML = "";
+            if (!rawMemoEntries.length) {
+              adminMemoList.innerHTML = '<div class="admin-item-row"><span class="admin-item-sub">등록된 메모가 없습니다. 아래에서 새 메모를 추가하세요.</span></div>';
+              return;
+            }
+            for (var i = 0; i < rawMemoEntries.length; i++) {
+              (function (idx, item) {
+                var row = document.createElement("div");
+                row.className = "admin-item-row";
+
+                var info = document.createElement("div");
+                info.className = "admin-item-info";
+                var tt = document.createElement("div");
+                tt.className = "admin-item-title";
+                tt.textContent = item.title;
+                var sb = document.createElement("div");
+                sb.className = "admin-item-sub";
+                sb.textContent = (item.updated ? item.updated + " · " : "") + item.content.replace(/\s+/g, " ").slice(0, 60);
+                info.appendChild(tt);
+                info.appendChild(sb);
+
+                var acts = document.createElement("div");
+                acts.className = "admin-item-actions";
+                var editBtn = document.createElement("button");
+                editBtn.type = "button";
+                editBtn.className = "admin-btn sm";
+                editBtn.textContent = "수정";
+                editBtn.addEventListener("click", function () {
+                  adminEditingMemoIdx = idx;
+                  adminMemoFormTitle.textContent = "메모 수정 (#" + (idx + 1) + ")";
+                  adminMemoTitleInput.value = item.title;
+                  adminMemoBodyInput.value = item.content;
+                  adminMemoCancelEditBtn.style.display = "inline-flex";
+                });
+                var delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "admin-btn sm danger";
+                delBtn.textContent = "삭제";
+                delBtn.addEventListener("click", function () {
+                  rawMemoEntries.splice(idx, 1);
+                  applyMemoCatalog(rawMemoEntries);
+                  if (adminMemoStatus) adminMemoStatus.textContent = "목록에서 삭제됨. '저장 & 반영'을 눌러 확정하세요.";
+                });
+                acts.appendChild(editBtn);
+                acts.appendChild(delBtn);
+
+                row.appendChild(info);
+                row.appendChild(acts);
+                adminMemoList.appendChild(row);
+              })(i, rawMemoEntries[i]);
+            }
+          }
+
+          function renderAdminGuestbook() {
+            if (!adminGbList) return;
+            adminGbList.innerHTML = "";
+            if (!gbEntries.length) {
+              adminGbList.innerHTML = '<div class="admin-item-row"><span class="admin-item-sub">표시할 방명록 항목이 없습니다.</span></div>';
+              return;
+            }
+            for (var i = 0; i < gbEntries.length; i++) {
+              (function (idx, entry) {
+                var sheetRowHint = idx + 2;
+                var row = document.createElement("div");
+                row.className = "admin-item-row";
+
+                var info = document.createElement("div");
+                info.className = "admin-item-info";
+                var tt = document.createElement("div");
+                tt.className = "admin-item-title";
+                tt.textContent = "[행 " + sheetRowHint + "] " + String(entry.nickname || "") + " · " + formatGuestbookTime(entry.timestamp);
+                var sb = document.createElement("div");
+                sb.className = "admin-item-sub";
+                sb.textContent = String(entry.message || "");
+                info.appendChild(tt);
+                info.appendChild(sb);
+
+                var acts = document.createElement("div");
+                acts.className = "admin-item-actions";
+                var delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "admin-btn sm danger";
+                delBtn.textContent = "삭제";
+                delBtn.addEventListener("click", function () {
+                  var url = (CONFIG.GUESTBOOK_API_URL || "").replace(/\s+/g, "");
+                  if (!url) return;
+                  if (adminGbStatus) adminGbStatus.textContent = "행 " + sheetRowHint + " 삭제 요청 중...";
+                  fetch(url, {
+                    method: "POST",
+                    body: JSON.stringify({
+                      action: "delete",
+                      row: sheetRowHint,
+                      nickname: entry.nickname || "",
+                      timestamp: entry.timestamp || ""
+                    })
+                  }).then(function (resp) {
+                    return resp.text();
+                  }).then(function (txt) {
+                    var ok = false;
+                    try { var j = JSON.parse(txt); ok = !!(j && j.ok && j.deleted !== false); } catch (e) {}
+                    if (ok) {
+                      gbEntries.splice(idx, 1);
+                      renderGuestbook();
+                      renderAdminGuestbook();
+                      if (adminGbStatus) adminGbStatus.textContent = "삭제되었습니다.";
+                    } else {
+                      if (adminGbStatus) adminGbStatus.textContent = "Apps Script에서 delete 미지원 — Google Sheet 열기 후 행 " + sheetRowHint + " 우클릭 → 행 삭제해 주세요.";
+                    }
+                  }).catch(function () {
+                    if (adminGbStatus) adminGbStatus.textContent = "직접 삭제 실패 — Google Sheet에서 행 " + sheetRowHint + " 우클릭 → 행 삭제해 주세요.";
+                  });
+                });
+                acts.appendChild(delBtn);
+
+                row.appendChild(info);
+                row.appendChild(acts);
+                adminGbList.appendChild(row);
+              })(i, gbEntries[i]);
+            }
+          }
+
+          if (adminTrigger) {
+            adminTrigger.addEventListener("click", function () {
+              adminTapCount++;
+              if (adminTapTimer) clearTimeout(adminTapTimer);
+              if (adminTapCount >= 5) {
+                adminTapCount = 0;
+                openAdminModal();
+                return;
+              }
+              adminTapTimer = setTimeout(function () {
+                adminTapCount = 0;
+              }, 2500);
+            });
+          }
+
+          for (var ati = 0; ati < adminTabBtns.length; ati++) {
+            (function (btn) {
+              btn.addEventListener("click", function () {
+                switchAdminTab(btn.getAttribute("data-admin-tab"));
+              });
+            })(adminTabBtns[ati]);
+          }
+
+          if (adminCloseBtn) adminCloseBtn.addEventListener("click", closeAdminModal);
+          if (adminModal) {
+            adminModal.addEventListener("click", function (e) {
+              if (e.target === adminModal) closeAdminModal();
+            });
+          }
+
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && adminModal && adminModal.className.indexOf("open") !== -1) {
+              closeAdminModal();
+            }
+          });
+
+          if (adminNewFolderInput) adminNewFolderInput.addEventListener("input", updateNewFolderFallbackLink);
+          if (adminUploadFolder) adminUploadFolder.addEventListener("change", updateUploadFallbackLink);
+
+          if (adminCopyFolderPathBtn) {
+            adminCopyFolderPathBtn.addEventListener("click", function () {
+              var fn = (adminNewFolderInput.value || "").replace(/^\s+|\s+$/g, "").replace(/[\/]+/g, "");
+              var p = "Photos/" + (fn || "04_새폴더") + "/.keep";
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(p).then(function () {
+                  if (adminFolderStatus) adminFolderStatus.textContent = "경로 복사됨: " + p;
+                });
+              } else {
+                if (adminFolderStatus) adminFolderStatus.textContent = "경로: " + p;
+              }
+            });
+          }
+
+          if (adminCreateFolderBtn) {
+            adminCreateFolderBtn.addEventListener("click", function () {
+              var fn = (adminNewFolderInput.value || "").replace(/^\s+|\s+$/g, "").replace(/[\/]+/g, "");
+              if (!fn) {
+                if (adminFolderStatus) adminFolderStatus.textContent = "폴더 이름을 입력하세요 (예: 04_도쿄).";
+                return;
+              }
+              if (extraFolders.indexOf(fn) === -1) extraFolders.push(fn);
+              syncAdminFolderSelects();
+              adminUploadFolder.value = fn;
+              updateUploadFallbackLink();
+              if (!getGhToken()) {
+                if (adminFolderStatus) adminFolderStatus.textContent = "목록에 임시 추가됨. GitHub에서 반영하려면 아래 'GitHub에서 폴더 생성 ↗'을 누르거나 [설정 / 연결]에서 토큰을 입력하세요.";
+                return;
+              }
+              adminCreateFolderBtn.disabled = true;
+              if (adminFolderStatus) adminFolderStatus.textContent = "GitHub에 Photos/" + fn + "/.keep 생성 중...";
+              ghPutContent("Photos/" + fn + "/.keep", "", "chore(photos): create folder " + fn, function (err) {
+                adminCreateFolderBtn.disabled = false;
+                if (err) {
+                  if (adminFolderStatus) adminFolderStatus.textContent = "오류: " + err.message;
+                } else {
+                  if (adminFolderStatus) adminFolderStatus.textContent = "생성 완료: Photos/" + fn + "/";
+                  adminNewFolderInput.value = "";
+                  updateNewFolderFallbackLink();
+                }
+              });
+            });
+          }
+
+          if (adminPhotoFiles) {
+            adminPhotoFiles.addEventListener("change", function () {
+              if (!adminPhotoPreview) return;
+              adminPhotoPreview.innerHTML = "";
+              var files = adminPhotoFiles.files || [];
+              for (var i = 0; i < Math.min(files.length, 24); i++) {
+                var f = files[i];
+                var box = document.createElement("div");
+                box.className = "admin-preview-item";
+                var im = document.createElement("img");
+                im.src = URL.createObjectURL(f);
+                im.alt = f.name;
+                var nm = document.createElement("div");
+                nm.className = "admin-preview-name";
+                nm.textContent = f.name;
+                box.appendChild(im);
+                box.appendChild(nm);
+                adminPhotoPreview.appendChild(box);
+              }
+              if (adminUploadStatus) adminUploadStatus.textContent = files.length ? (files.length + "개 파일 선택됨.") : "";
+            });
+          }
+
+          if (adminUploadPhotosBtn) {
+            adminUploadPhotosBtn.addEventListener("click", function () {
+              var files = adminPhotoFiles && adminPhotoFiles.files ? Array.prototype.slice.call(adminPhotoFiles.files) : [];
+              var folder = (adminUploadFolder && adminUploadFolder.value) || "";
+              if (!files.length) {
+                if (adminUploadStatus) adminUploadStatus.textContent = "업로드할 사진을 먼저 선택하세요.";
+                return;
+              }
+              if (!getGhToken()) {
+                if (adminUploadStatus) adminUploadStatus.textContent = "토큰 미연결 상태입니다. 아래 'GitHub 업로더 열기 ↗'를 사용하거나 [설정 / 연결]에서 토큰을 입력하세요.";
+                return;
+              }
+              adminUploadPhotosBtn.disabled = true;
+              var doComp = !!(adminCompressWebp && adminCompressWebp.checked);
+              var idx = 0;
+              var added = [];
+
+              function nextFile() {
+                if (idx >= files.length) {
+                  var merged = rawPhotoEntries.concat(added);
+                  merged.sort(function (a, b) {
+                    var fc = naturalCompare(a.folder, b.folder);
+                    return fc !== 0 ? fc : naturalCompare(a.name, b.name);
+                  });
+                  var newJson = JSON.stringify(merged, null, 2) + "\n";
+                  if (adminUploadStatus) adminUploadStatus.textContent = "photos.json 갱신 중...";
+                  ghPutContent("photos.json", utf8ToBase64(newJson), "chore(photos): update photos.json (+" + added.length + ")", function (jsonErr) {
+                    adminUploadPhotosBtn.disabled = false;
+                    if (jsonErr) {
+                      if (adminUploadStatus) adminUploadStatus.textContent = "사진 업로드 완료, photos.json 갱신 오류: " + jsonErr.message;
+                      return;
+                    }
+                    applyPhotoCatalog(merged);
+                    renderFoldersAndPhotos();
+                    adminPhotoFiles.value = "";
+                    adminPhotoPreview.innerHTML = "";
+                    if (adminUploadStatus) adminUploadStatus.textContent = added.length + "장 업로드 및 photos.json 반영 완료!";
+                  });
+                  return;
+                }
+                var cur = files[idx];
+                if (adminUploadStatus) adminUploadStatus.textContent = "(" + (idx + 1) + "/" + files.length + ") 처리 중: " + cur.name;
+                compressImageToWebp(cur, doComp, function (cErr, out) {
+                  if (cErr) {
+                    adminUploadPhotosBtn.disabled = false;
+                    if (adminUploadStatus) adminUploadStatus.textContent = "변환 오류 (" + cur.name + "): " + cErr.message;
+                    return;
+                  }
+                  var relPath = "Photos/" + folder + "/" + out.name;
+                  ghPutContent(relPath, out.base64, "chore(photos): add " + relPath, function (uErr) {
+                    if (uErr) {
+                      adminUploadPhotosBtn.disabled = false;
+                      if (adminUploadStatus) adminUploadStatus.textContent = "업로드 오류 (" + out.name + "): " + uErr.message;
+                      return;
+                    }
+                    added.push({ name: out.name, folder: folder, size: out.bytes, path: relPath });
+                    idx++;
+                    nextFile();
+                  });
+                });
+              }
+              nextFile();
+            });
+          }
+
+          if (adminMemoStageBtn) {
+            adminMemoStageBtn.addEventListener("click", function () {
+              var t = (adminMemoTitleInput.value || "").replace(/^\s+|\s+$/g, "");
+              var b = adminMemoBodyInput.value || "";
+              if (!t) {
+                if (adminMemoStatus) adminMemoStatus.textContent = "메모 제목을 입력하세요.";
+                return;
+              }
+              var now = new Date();
+              var stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+              if (adminEditingMemoIdx >= 0 && adminEditingMemoIdx < rawMemoEntries.length) {
+                rawMemoEntries[adminEditingMemoIdx].title = t;
+                rawMemoEntries[adminEditingMemoIdx].content = b;
+                rawMemoEntries[adminEditingMemoIdx].updated = stamp;
+              } else {
+                rawMemoEntries.push({ id: "memo-" + Date.now(), title: t, content: b, updated: stamp });
+              }
+              adminEditingMemoIdx = -1;
+              adminMemoFormTitle.textContent = "새 메모 추가";
+              adminMemoTitleInput.value = "";
+              adminMemoBodyInput.value = "";
+              adminMemoCancelEditBtn.style.display = "none";
+              applyMemoCatalog(rawMemoEntries);
+              if (adminMemoStatus) adminMemoStatus.textContent = "목록에 반영됨. '저장 & 반영'을 눌러 영구 저장하세요.";
+            });
+          }
+
+          if (adminMemoCancelEditBtn) {
+            adminMemoCancelEditBtn.addEventListener("click", function () {
+              adminEditingMemoIdx = -1;
+              adminMemoFormTitle.textContent = "새 메모 추가";
+              adminMemoTitleInput.value = "";
+              adminMemoBodyInput.value = "";
+              adminMemoCancelEditBtn.style.display = "none";
+            });
+          }
+
+          if (adminMemoCopyJsonBtn) {
+            adminMemoCopyJsonBtn.addEventListener("click", function () {
+              var txt = JSON.stringify(rawMemoEntries, null, 2) + "\n";
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(function () {
+                  if (adminMemoStatus) adminMemoStatus.textContent = "memos.json 내용이 클립보드에 복사되었습니다.";
+                });
+              } else {
+                if (adminMemoStatus) adminMemoStatus.textContent = "복사 기능을 지원하지 않는 브라우저입니다.";
+              }
+            });
+          }
+
+          if (adminMemoCommitBtn) {
+            adminMemoCommitBtn.addEventListener("click", function () {
+              var txt = JSON.stringify(rawMemoEntries, null, 2) + "\n";
+              if (!getGhToken()) {
+                if (adminMemoStatus) adminMemoStatus.textContent = "토큰 미연결 상태입니다. 'JSON 복사' → 'memos.json 편집 ↗'으로 붙여넣거나 [설정 / 연결]에서 토큰을 입력하세요.";
+                return;
+              }
+              adminMemoCommitBtn.disabled = true;
+              if (adminMemoStatus) adminMemoStatus.textContent = "memos.json 커밋 중...";
+              ghPutContent("memos.json", utf8ToBase64(txt), "chore(memos): update memos.json", function (err) {
+                adminMemoCommitBtn.disabled = false;
+                if (err) {
+                  if (adminMemoStatus) adminMemoStatus.textContent = "오류: " + err.message;
+                } else {
+                  if (adminMemoStatus) adminMemoStatus.textContent = "GitHub에 memos.json 반영 완료!";
+                }
+              });
+            });
+          }
+
+          if (adminGbRefreshBtn) {
+            adminGbRefreshBtn.addEventListener("click", function () {
+              gbLoaded = false;
+              loadGuestbook();
+              setTimeout(renderAdminGuestbook, 600);
+              if (adminGbStatus) adminGbStatus.textContent = "새로고침 요청됨.";
+            });
+          }
+
+          if (adminTokenSaveBtn) {
+            adminTokenSaveBtn.addEventListener("click", function () {
+              var v = (adminTokenInput.value || "").replace(/^\s+|\s+$/g, "");
+              if (!v) {
+                if (adminTokenStatus) adminTokenStatus.textContent = "토큰을 입력하세요.";
+                return;
+              }
+              setGhToken(v);
+              adminTokenInput.value = "";
+              if (adminTokenStatus) adminTokenStatus.textContent = "브라우저 localStorage에 저장되었습니다.";
+            });
+          }
+
+          if (adminTokenClearBtn) {
+            adminTokenClearBtn.addEventListener("click", function () {
+              setGhToken("");
+              if (adminTokenInput) adminTokenInput.value = "";
+              if (adminTokenStatus) adminTokenStatus.textContent = "토큰이 삭제되었습니다.";
+            });
+          }
+
+          updateAdminConnectionUI();
           renderFoldersAndPhotos();
+          loadPhotosFromJson();
           renderMemos();
+          loadMemosFromJson();
           renderGuestbook();
-          loadMemosSilent();
         } catch (err) {
           if (window.console && console.error) console.error(err);
         }
