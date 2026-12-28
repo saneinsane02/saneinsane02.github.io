@@ -1776,7 +1776,7 @@
               </div>
               <div class="admin-stat">
                 <div class="admin-stat-val" id="adminStatSize">-</div>
-                <div class="admin-stat-label">총 용량</div>
+                <div class="admin-stat-label">실제 저장 용량 (WebP)</div>
               </div>
             </div>
           </div>
@@ -2132,19 +2132,30 @@
               var sp = rawList[i];
               if (!sp || !sp.path) continue;
               var f = sp.folder || "전체";
-              var sz = Number(sp.size) || 0;
-              var nm = sp.name || sp.path.split("/").pop();
+              var origBytes = Number(sp.orig_bytes || sp.size) || 0;
+              var webpBytes = Number(sp.webp_bytes || sp.size) || 0;
+              var displaySize = sp.orig_size ? String(sp.orig_size) : formatBytes(origBytes);
+              var nm = sp.name || sp.display_name || sp.path.split("/").pop();
               if (f !== "전체" && !folderSet[f]) {
                 folderSet[f] = true;
                 folderNames.push(f);
               }
-              byteSum += sz;
-              cleanRaw.push({ name: nm, folder: f, size: sz, path: sp.path });
+              byteSum += webpBytes;
+              cleanRaw.push({
+                name: nm,
+                folder: f,
+                size: origBytes,
+                orig_bytes: origBytes,
+                orig_size: displaySize,
+                webp_bytes: webpBytes,
+                path: sp.path
+              });
               list.push({
                 name: nm,
                 folder: f,
-                size: formatBytes(sz),
-                bytes: sz,
+                size: displaySize,
+                bytes: origBytes,
+                webp_bytes: webpBytes,
                 url: "./" + encodePath(sp.path)
               });
             }
@@ -2983,7 +2994,7 @@
             if (!adminStatFolders || !adminStatPhotos || !adminStatSize) return;
             adminStatFolders.textContent = String(folders.length);
             adminStatPhotos.textContent = String(photos.length);
-            adminStatSize.textContent = totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B";
+            adminStatSize.textContent = totalPhotoBytes >= 1024 * 1024 ? (totalPhotoBytes / (1024 * 1024)).toFixed(2) + " MB" : (totalPhotoBytes > 0 ? formatBytes(totalPhotoBytes) : "0 B");
           }
 
           function syncAdminFolderSelects() {
@@ -3425,7 +3436,7 @@
                       if (adminUploadStatus) adminUploadStatus.textContent = "업로드 오류 (" + out.name + "): " + uErr.message;
                       return;
                     }
-                    added.push({ name: out.name, folder: folder, size: out.bytes, path: relPath });
+                    added.push({ name: cur.name, folder: folder, size: cur.size, orig_bytes: cur.size, orig_size: formatBytes(cur.size), webp_bytes: out.bytes, path: relPath });
                     idx++;
                     nextFile();
                   });
