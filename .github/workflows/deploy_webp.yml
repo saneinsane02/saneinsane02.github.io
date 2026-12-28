@@ -1,0 +1,69 @@
+name: Deploy WebP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install pillow
+      - name: Convert JPG to WebP and update index.html
+        run: |
+          python3 - << 'EOF'
+          import os, re
+          from PIL import Image, ImageOps
+
+          before_bytes = 0
+          jpg_paths = []
+          for root, _, files in os.walk("Photos"):
+              for f in sorted(files):
+                  if f.lower().endswith(".jpg"):
+                      p = os.path.join(root, f)
+                      jpg_paths.append(p)
+                      before_bytes += os.path.getsize(p)
+
+          print(f"Found {len(jpg_paths)} JPG files, before size: {before_bytes / (1024*1024):.2f} MB ({before_bytes} bytes)")
+          assert len(jpg_paths) == 96, f"Expected 96 JPG files, got {len(jpg_paths)}"
+
+          after_bytes = 0
+          for p in jpg_paths:
+              out_p = os.path.splitext(p)[0] + ".webp"
+              with Image.open(p) as img:
+                  img = ImageOps.exif_transpose(img).convert("RGB")
+                  if max(img.size) > 2048:
+                      img.thumbnail((2048, 2048), Image.LANCZOS)
+                  img.save(out_p, format="WEBP", quality=84, method=6)
+              after_bytes += os.path.getsize(out_p)
+              os.remove(p)
+
+          print(f"Converted {len(jpg_paths)} WebP files, after size: {after_bytes / (1024*1024):.2f} MB ({after_bytes} bytes)")
+
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+
+          new_html, count = re.subn(r'(Photos/[^\s"\'<>]+?)\.jpg', r'\1.webp', html, flags=re.IGNORECASE)
+          assert count == 96, f"Expected 96 replacements in index.html, got {count}"
+          rem = re.findall(r'Photos/[^\s"\'<>]+?\.jpg', new_html, flags=re.IGNORECASE)
+          assert len(rem) == 0, f"Remaining JPG refs in index.html: {rem}"
+
+          with open("index.html", "w", encoding="utf-8") as f:
+              f.write(new_html)
+
+          idx_bytes = os.path.getsize("index.html")
+          print(f"index.html updated: {count} replacements, {idx_bytes} bytes")
+          EOF
+          echo "jpg_count=$(find Photos -type f -iname '*.jpg' | wc -l)"
+          echo "webp_count=$(find Photos -type f -iname '*.webp' | wc -l)"
+          rm -f .github/workflows/deploy_webp.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Convert 96 photos to WebP and update index.html"
+          git push origin main
