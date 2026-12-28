@@ -39,8 +39,8 @@ jobs:
         run: |
           python - << 'PYEOF'
           import json
-          import os
           import re
+          import unicodedata
           from pathlib import Path
           from PIL import Image, ImageOps
 
@@ -54,6 +54,32 @@ jobs:
           def natural_key(text: str):
               return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", text)]
 
+          def norm_key(path_str: str) -> str:
+              return re.sub(r"\.[^.]+$", "", unicodedata.normalize("NFC", path_str))
+
+          def format_bytes(b: int) -> str:
+              if not b or b <= 0:
+                  return ""
+              if b < 1024:
+                  return f"{b} B"
+              if b < 1024 * 1024:
+                  return f"{b / 1024:.1f} KB"
+              return f"{b / (1024 * 1024):.1f} MB"
+
+          # Load existing photos.json to preserve original filenames and byte sizes
+          existing_by_key = {}
+          if OUTPUT_JSON.exists():
+              try:
+                  old_data = json.loads(OUTPUT_JSON.read_text(encoding="utf-8"))
+                  if isinstance(old_data, list):
+                      for item in old_data:
+                          if isinstance(item, dict) and item.get("path"):
+                              existing_by_key[norm_key(item["path"])] = item
+              except Exception as exc:
+                  print(f"Warning: could not parse existing photos.json: {exc}")
+
+          # Record original name and byte size for newly uploaded JPG/PNG files BEFORE conversion
+          new_originals = {}
           converted_count = 0
           removed_count = 0
 
@@ -64,7 +90,15 @@ jobs:
                   if src.suffix.lower() not in SOURCE_EXTS:
                       continue
 
+                  orig_name = src.name
+                  orig_bytes = src.stat().st_size
                   dst = src.with_suffix(".webp")
+                  dst_rel = dst.relative_to(Path(".")).as_posix()
+                  new_originals[norm_key(dst_rel)] = {
+                      "name": orig_name,
+                      "orig_bytes": orig_bytes,
+                  }
+
                   if not dst.exists():
                       with Image.open(src) as img:
                           # Correct orientation from EXIF, then drop all EXIF metadata
@@ -92,7 +126,10 @@ jobs:
                               method=WEBP_METHOD,
                           )
                           converted_count += 1
-                          print(f"Converted: {src} -> {dst} ({dst.stat().st_size} bytes)")
+                          print(
+                              f"Converted: {src} ({orig_bytes} bytes) -> "
+                              f"{dst} ({dst.stat().st_size} bytes)"
+                          )
                   else:
                       print(f"WebP already exists for {src}, removing duplicate source file.")
 
@@ -105,12 +142,29 @@ jobs:
                   if not webp.is_file() or webp.suffix.lower() != ".webp":
                       continue
                   rel = webp.relative_to(Path(".")).as_posix()
+                  key = norm_key(rel)
                   parts = webp.relative_to(PHOTOS_ROOT).parts
                   folder = parts[0] if len(parts) > 1 else "전체"
+                  webp_bytes = webp.stat().st_size
+
+                  if key in new_originals:
+                      disp_name = new_originals[key]["name"]
+                      orig_bytes = int(new_originals[key]["orig_bytes"])
+                  elif key in existing_by_key:
+                      prev = existing_by_key[key]
+                      disp_name = prev.get("name") or webp.name
+                      orig_bytes = int(prev.get("orig_bytes") or prev.get("size") or webp_bytes)
+                  else:
+                      disp_name = webp.name
+                      orig_bytes = webp_bytes
+
                   entries.append({
-                      "name": webp.name,
+                      "name": disp_name,
                       "folder": folder,
-                      "size": webp.stat().st_size,
+                      "size": orig_bytes,
+                      "orig_bytes": orig_bytes,
+                      "orig_size": format_bytes(orig_bytes),
+                      "webp_bytes": webp_bytes,
                       "path": rel,
                   })
 
